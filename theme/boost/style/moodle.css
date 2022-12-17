@@ -22009,3 +22009,7 @@ a.bg-gray:hover, a.bg-gray:focus,
 button.bg-gray:hover,
 button.bg-gray:focus {
   background-color: #cbd3da !important; }
+
+.coursebox {
+  background-color: #262626;
+}
