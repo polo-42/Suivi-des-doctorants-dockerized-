@@ -9,4 +9,4 @@ RUN apt-get update && apt-get upgrade -y \
 && apt-get install -y unzip \
 && chmod +x /usr/local/bin/install-php-extensions \
 && install-php-extensions gd xdebug xmlrpc soap zip intl mysqli \
-&& chmod 777 /var/www/moodledata && chmod 777 -R /var/www/html
+&& chmod 777 /var/www && chmod 777 -R /var/www/html
