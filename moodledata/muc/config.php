@@ -1,6 +1,6 @@
 <?php defined('MOODLE_INTERNAL') || die();
  $configuration = array (
-  'siteidentifier' => '5c5bab73855c34c6258c588aed8dea73',
+  'siteidentifier' => 'd284c1565446bb030d76a30fd53445a2',
   'stores' => 
   array (
     'default_application' => 

@@ -585,6 +585,8 @@ $cache = array (
     array (
       'course_templates' => '/var/www/html/local/course_templates',
       'profilecohort' => '/var/www/html/local/profilecohort',
+      'student_overview' => '/var/www/html/local/student_overview',
+      'timeline' => '/var/www/html/local/timeline',
     ),
     'h5plib' => 
     array (
@@ -5790,6 +5792,7 @@ $cache = array (
       'local' => 
       array (
         'course_templates' => '/var/www/html/local/course_templates/lib.php',
+        'student_overview' => '/var/www/html/local/student_overview/lib.php',
       ),
       'h5plib' => 
       array (
