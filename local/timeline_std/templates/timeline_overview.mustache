@@ -1,0 +1,55 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_student_overview
+
+
+    Example context (json):
+    {
+
+    }
+}}
+
+<head>
+    <link rel="stylesheet" href="assets/lib/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<div class="container-fluid">
+    <div class="main-card mb-3 card">
+        <div class="card-body">
+            <h5 class="card-title">Tâches en cours</h5>
+            <div class="vertical-timeline vertical-timeline--animate vertical-timeline--one-column">
+                {{#activities}}
+                <div class="vertical-timeline-item vertical-timeline-element">
+                    <div>
+                        <span class="vertical-timeline-element-icon bounce-in">
+                            <i class="badge badge-dot badge-dot-xl badge-success"></i>
+                        </span>
+                            <div class="vertical-timeline-element-content bounce-in">
+                                <h4 class="timeline-title"> {{fullname}}</h4>
+                                <p>{{description}}</p>
+                            <span class="vertical-timeline-element-date">
+                                <p class="text-date">{{due_date}}</p>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                {{/activities}}
+            </div>
+        </div>
+    </div>
+</div>

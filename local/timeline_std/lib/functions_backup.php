@@ -26,6 +26,15 @@ function get_timeline_std()
 
 function display_timeline() {
     global $DB;
+    echo '<head>';
+    echo '<link rel="stylesheet" href="style.css">';
+    echo '</head>';
+    echo '<div class="container-fluid">';
+    echo '<div class="main-card mb-3 card">';
+    echo '<div class="card-body">';
+    echo '<h5 class="card-title">Tâches en cours</h5>';
+    echo '<div class="vertical-timeline vertical-timeline--animate vertical-timeline--one-column">';
+
     $timeline_activities = get_timeline_std();
     foreach($timeline_activities as $dd=>$act) {
         foreach($act as $at) {
