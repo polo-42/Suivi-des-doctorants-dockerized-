@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>;.
 
 /**
- * @package     local_timeline
+ * @package     local_timeline_std
  * @copyright   2022 Huynh<Hoai-Tri.Huynh@etu.unige.ch>
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -25,31 +25,29 @@ global $CFG, $DB, $PAGE, $SITE, $OUTPUT, $USER;
 require_once('../../config.php');
 require_once("$CFG->dirroot/user/profile/lib.php");
 require_once("./lib/functions.php");
+
 $context = context_system::instance();
 $PAGE->set_context($context);
-$PAGE->set_url(new moodle_url('/local/timeline/index.php'));
+$PAGE->set_url(new moodle_url('/local/timeline_std/index.php'));
 $PAGE->set_pagelayout('standard');
 $PAGE->set_title($SITE->fullname);
-$PAGE->set_heading(get_string('pluginname', 'local_timeline'));
+$PAGE->set_heading(get_string('pluginname', 'local_timeline_std'));
 
 echo $OUTPUT->header();
-echo '<head>';
-echo '<link rel="stylesheet" href="style.css">';
-echo '</head>';
-
-echo '<div class="container-fluid">';
-echo '<div class="main-card mb-3 card">';
-echo '<div class="card-body">';
-echo '<h5 class="card-title">Tâches en cours</h5>';
-echo '<div class="vertical-timeline vertical-timeline--animate vertical-timeline--one-column">';
 
 // Récupération du profile de l'utilisateur connecté
 $user_profile = profile_user_record($USER->id);
 if ($user_profile->type === "doctorant") {
-  display_timeline();
+    $timeline_data = display_timeline();
 }
+else{
+    die("Vous n'êtes pas autorisé à visiter cette page");
+}
+$params = [
+    'activities' => $timeline_data,
+  ];
+echo $OUTPUT->render_from_template('local_timeline_std/timeline_overview', $params);
 
-echo $OUTPUT->footer();
 
 /*
  echo '<div class="vertical-timeline-item vertical-timeline-element">';
@@ -97,68 +95,6 @@ echo $OUTPUT->footer();
  echo '';
  echo '';
 */
-
- echo '</div>';
- echo '</div>';
- echo '</div>';
- echo '';
- echo '</div>';
-
-
-
-
-
-echo '<div class="container-fluid">';
-echo '<div class="row">';
-echo '<div class="col-lg-12">';
-echo '<div class="card">';
-echo '<div class="card-body">';
-
-echo '<select name="vue" id="vue_timeline">';
-echo '<option value="semestrielle">Semestrielle</option>';
-echo '<option value="mensuelle">Mensuelle</option>';
-echo '</select>';
-
-echo '<h4 class="card-title mb-5">Vue semestrielle</h4>';
-echo '';
-echo '<div class="hori-timeline" dir="ltr">';
-echo '<ul class="list-inline events">';
-
-foreach (range(0, 3) as $number) {
-    echo '<li class="list-inline-item event-list">';
-    echo '<div class="px-4">';
-    echo '<div class="event-date bg-soft-primary text-primary">';
-    //echo html_writer::tag('h5', userdate($m->timerendu), array('class' => 'font-size-16'));
-    if($number == 0){
-        echo 'Semestre actuel';
-    }
-    elseif($number == 1){
-        echo 'Semestre prochain';
-    }
-    else{
-        echo 'Semestre +';
-        echo $number;
-    }
-
-    echo '</div>';
-
-    foreach ($messages as $m){
-        $countdown = floor((($m->timerendu)- time())/15768000);
-        if($countdown == $number){
-            echo html_writer::tag('span', $m->cours, array('class' => 'vertical-timeline-element-date'));
-        echo '<div>';
-        echo '<a href="#" class="btn btn-primary btn-sm">Voir plus...</a>';
-
-        echo '</div>';
-        }
-
-    }
-
-
-
-    echo '</div>';
-    echo '</li>';
-}
 /*
 foreach ($messages as $m) {
     echo '<li class="list-inline-item event-list">';
@@ -220,13 +156,6 @@ echo '</div>';
 echo '</div>';
 echo '</li>';*/
 
-echo '</ul>';
-echo '</div>';
-echo '</div>';
-echo '</div>';
-echo '<!-- end card -->';
-echo '</div>';
-echo '</div>';
 /*
 $messageform->display();
 
