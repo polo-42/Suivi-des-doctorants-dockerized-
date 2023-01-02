@@ -6,20 +6,20 @@ $CFG = new stdClass();
 
 $CFG->dbtype    = 'mysqli';
 $CFG->dblibrary = 'native';
-$CFG->dbhost    = 'db';
-$CFG->dbname    = 'moodle';
-$CFG->dbuser    = 'moodleuser';
-$CFG->dbpass    = '&tPQSRKF$36dPa';
+$CFG->dbhost    = 'localhost';
+$CFG->dbname    = 'moodle3';
+$CFG->dbuser    = 'root';
+$CFG->dbpass    = 'root';
 $CFG->prefix    = 'mdl_';
 $CFG->dboptions = array (
   'dbpersist' => 0,
   'dbport' => '',
   'dbsocket' => '',
-  'dbcollation' => 'utf8mb4_0900_ai_ci',
+  'dbcollation' => 'utf8_general_ci',
 );
 
-$CFG->wwwroot   = 'http://167.172.103.248';
-$CFG->dataroot  = '/var/www/moodledata';
+$CFG->wwwroot   = 'http://localhost:8888';
+$CFG->dataroot  = '/Users/turhan/Developer/moodledata_bis';
 $CFG->admin     = 'admin';
 
 $CFG->directorypermissions = 0777;
