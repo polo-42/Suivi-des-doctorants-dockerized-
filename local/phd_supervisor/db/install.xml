@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="local/phd_supervisor/db" VERSION="20160916" COMMENT="XMLDB file for Moodle local/phd_supervisor"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd"
+>
+  <TABLES>
+    <TABLE NAME="local_phd_supervisor" COMMENT="Link phd student with supervisor">
+      <FIELDS>
+        <FIELD NAME="id_supervisor" TYPE="int" LENGTH="10" NOTNULL="true" COMMENT="The supervisor id"/>
+        <FIELD NAME="id_phd" TYPE="int" LENGTH="10" NOTNULL="true" COMMENT="The phd student id"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id_supervisor,id_phd"/>
+        <KEY NAME="id_supevisor" TYPE="foreign" FIELDS="id_supervisor" REFTABLE="user" REFFIELDS="id"/>
+        <KEY NAME="id_phd" TYPE="foreign" FIELDS="id_phd" REFTABLE="user" REFFIELDS="id"/>
+      </KEYS>
+    </TABLE>
+  </TABLES>
+</XMLDB>
