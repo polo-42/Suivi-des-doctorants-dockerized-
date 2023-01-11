@@ -1,3 +1,4 @@
+
 body{
     background:#eee;
     margin-top:20px;
@@ -24,11 +25,11 @@ body{
     top: 38px;
     left: 0;
     right: 0;
-    width: 75px;
+    width: 135px;
     margin: 0 auto;
     border-radius: 4px;
     padding: 2px 4px;
-    font-size: 8px;
+    font-size: 16px;
 }
 @media (min-width: 1140px) {
     .hori-timeline .events .event-list {
@@ -41,31 +42,18 @@ body{
     }
 }
 .bg-soft-primary {
-    background-color: rgba(64,144,203,.3)!important;
+    background-color: rgba(230,230,230,.3)!important;
 }
-.bg-soft-success {
-    background-color: rgba(71,189,154,.3)!important;
+.custom {
+    width: 140px !important;
 }
-.bg-soft-danger {
-    background-color: rgba(231,76,94,.3)!important;
-}
-.bg-soft-warning {
-    background-color: rgba(249,213,112,.3)!important;
-}
+/*
 .card {
     border: none;
     margin-bottom: 24px;
     -webkit-box-shadow: 0 0 13px 0 rgba(236,236,241,.44);
     box-shadow: 0 0 13px 0 rgba(236,236,241,.44);
-}
-
-
-
-
-
-body{
-    background-color: #eee;
-}
+}*/
 
 .mt-70{
     margin-top: 70px;
@@ -73,12 +61,6 @@ body{
 
 .mb-70{
     margin-bottom: 70px;
-}
-
-.card {
-   box-shadow: 0 0.46875rem 2.1875rem rgba(4,9,20,0.03), 0 0.9375rem 1.40625rem rgba(4,9,20,0.03), 0 0.25rem 0.53125rem rgba(4,9,20,0.05), 0 0.125rem 0.1875rem rgba(4,9,20,0.03);
-   border-width: 0;
-   transition: all .2s;
 }
 
 .card {
@@ -119,41 +101,6 @@ body{
    margin: 0 0 1rem;
 }
 
-.vertical-timeline--animate .vertical-timeline-element-icon.bounce-in {
-   visibility: visible;
-   animation: cd-bounce-1 .8s;
-}
-.vertical-timeline-element-icon {
-   position: absolute;
-   top: 0;
-   left: 183px;
-}
-
-.vertical-timeline-element-icon .badge-dot-xl {
-   box-shadow: 0 0 0 5px #fff;
-}
-
-.badge-dot-xl {
-   width: 18px;
-   height: 18px;
-   position: relative;
-}
-.badge:empty {
-   display: none;
-}
-
-
-.badge-dot-xl::before {
-   content: '';
-   width: 10px;
-   height: 10px;
-   border-radius: .25rem;
-   position: absolute;
-   left: 50%;
-   top: 50%;
-   margin: -5px 0 0 -5px;
-   background: #fff;
-}
 
 .vertical-timeline-element-content {
    position: relative;
@@ -199,6 +146,10 @@ body{
    clear: both;
 }
 
-.btn-primary {
+.btn-primary  {
     background-color: #d80669;
+}
+.button{
+    background-color: #d80669;
+    color:white;
 }
