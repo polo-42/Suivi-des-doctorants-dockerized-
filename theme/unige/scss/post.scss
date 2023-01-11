@@ -1,0 +1,200 @@
+//Tout sera interprété après
+@keyframes slidefromright {
+  from {
+    transform: translateX(3000px);
+  }
+  to {
+    transform: translateX(0px);
+  }
+}
+
+h2 {
+  font-weight: 200;
+  font-size: calc(0.9975rem + 0.9vw)
+}
+
+
+.block {
+  border-radius : .5rem; border: 1px solid #262626;
+}
+
+.coursebox {
+  border-radius: 10px;
+  border: 1px solid #262626 !important;
+  padding: 10px;
+  margin-top: 20px;
+}
+.secondary-navigation .navigation {
+  border-bottom: 1px solid #262626!important;
+}
+.moremenu .nav-link:hover, .moremenu .nav-link:focus {
+  border-bottom: 1px solid #262626!important;
+  padding-bottom:10px!important;
+}
+
+.btn {
+  border-radius : .5rem;
+}
+
+.navbar {
+  background-color: #262626!important; color: #FEFEFE!important;
+}
+.primary-navigation .navigation .nav-link {
+  color: #FEFEFE!important;
+}
+.navbar.fixed-top {
+  border-bottom: 1px solid #262626!important;
+}
+.navbar > div > nav > ul > li > a:hover {
+  background-color: #464646!important;
+}
+.nav {
+  border-bottom: 1px solid #262626!important; padding:0!important;
+}
+.fa.fa-comment-o.fa-fw {
+  color: #FEFEFE;
+}
+.fa.fa-bell-o.fa-fw {
+  color: #FEFEFE;
+}
+
+.navbar.fixed-top .divider {
+  background-color: #FEFEFE!important;
+}
+.border-left {
+  border-left: 1px solid #FEFEFE!important;
+}
+
+.border-bottom {
+  border-bottom: 1px solid #262626!important;
+}
+
+.maincalendar .calendarmonth td, .maincalendar .calendarmonth th {
+  border: 1px dotted #262626!important;
+}
+
+.dropdownmoremenu > .dropdown-toggle::after {
+  color:#DD0860
+}
+
+.dropdown-toggle::after {
+  color:#FEFEFE;
+}
+
+h4 > a {
+  color: #262626;
+  text-decoration: underline;
+}
+
+#user-action-menu {
+  animation: slidefromright 0.3s ease-in-out;
+  height: 100vh;
+  background-color: #262626;
+}
+
+.navbar.fixed-top .usermenu .dropdown-menu {
+  width: 300px;
+  border-bottom-left-radius: 0;
+}
+
+.dropdown-menu-right {
+  right: -75px;
+}
+
+#user-action-menu .dropdown-item {
+  color: #FEFEFE;
+}
+
+.message-app {
+  background-color: transparent;
+}
+
+.card-header {
+  background-color: #FEFEFE;
+}
+
+[data-region=right-hand-drawer].drawer {
+  box-shadow: none;
+  border: 1px solid #262626;
+  border-top-left-radius: 10px;
+}
+
+.message-app .icon {
+  color: #DD0860;
+}
+
+.simplesearchform .btn-submit {
+  border-color: #262626;
+  background-color: #FEFEFE;
+}
+
+.form-control {
+  border: 1px solid #262626;
+}
+
+.btn-outline-secondary {
+  border-color: #262626;
+}
+
+.popover-region-container {
+  animation: slidefromright 0.5s ease-in-out;
+  right: -126px;
+  height: calc(100vh - 60px);
+  border-bottom-left-radius: 0;
+}
+
+.popover-region-toggle::before {
+  border-bottom: 10px solid #262626;
+}
+
+.popover-region-toggle::after {
+  border-bottom: 9px solid #262626;
+}
+
+.popover-region-container {
+  border: 1px solid #262626;
+  border-top-left-radius: 10px;
+}
+
+.popover-region-footer-container {
+  background-color: transparent;
+}
+
+.coursebox>.info>.coursename {
+  font-size: x-large;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.card-header {
+  border-bottom: 1px solid #262626;
+}
+
+.popover-region-header-container {
+  border-bottom: 1px solid #262626;
+}
+
+.popover-region-footer-container {
+  border-top: none;
+}
+
+[data-region=right-hand-drawer].drawer {
+  top: 64px;
+  border-bottom-left-radius: 0;
+}
+
+.navbar .popover-region-container {
+  top: 64px;
+
+}
+
+@media screen and (max-width: 768px) {
+  .navbar .popover-region .popover-region-container{
+    right: -126px;
+  }
+
+  [data-region=right-hand-drawer].drawer {
+    top: 64px;
+  }
+}
+
