@@ -15,17 +15,17 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Plugin version and other meta-data are defined here.
+ * Plugin strings are defined here.
  *
- * @package     local_phd_supervisor
- * @copyright   2022 Paul - Kerfalla <Paul - Kerfalla>
+ * @package     local_select_supervisor
+ * @category    string
+ * @copyright   2022 CISSE kerfciss@gmail.com
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->component = 'local_phd_supervisor';
-$plugin->release = '0.1.0';
-$plugin->version = 2022120800;
-$plugin->requires = 2021051700;
-$plugin->maturity = MATURITY_ALPHA;
+$string['pluginname'] = "Sélection d'un superviseur par le doctorant";
+$string['pagetitle'] = "Sélection d'un superviseur";
+$string['message'] = "Sélectionner un superviseur";
+$string['submit'] = "soumettre";

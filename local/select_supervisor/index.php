@@ -21,9 +21,9 @@ if (profile_user_record($USER->id)->type == "doctorant") {
         // Traitement du formulaire.
         $data = $select_form->get_data();
         $record = new stdClass();
-        $record->id_supervisor = $data->supervisor;
-        $record->id_phd = $USER->id;
-        $DB->insert_record("local_phd_supervisor", $record);
+        $record->id_supervisor = intval($data->supervisor);
+        $record->id_phd = intval($USER->id);
+        $DB->insert_record("local_select_supervisor", $record);
         redirect("index.php", "Vous avez sélectionner un superviseur", null, \core\output\notification::NOTIFY_SUCCESS);
     }
 }
