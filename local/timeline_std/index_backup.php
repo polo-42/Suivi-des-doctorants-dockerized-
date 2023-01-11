@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>;.
 
 /**
- * @package     local_greetings
+ * @package     local_timeline_std
  * @copyright   2022 Huynh<Hoai-Tri.Huynh@etu.unige.ch>
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -28,10 +28,10 @@ require_once("./lib/functions.php");
 
 $context = context_system::instance();
 $PAGE->set_context($context);
-$PAGE->set_url(new moodle_url('/local/greetings/index.php'));
+$PAGE->set_url(new moodle_url('/local/timeline_std/index.php'));
 $PAGE->set_pagelayout('standard');
 $PAGE->set_title($SITE->fullname);
-$PAGE->set_heading(get_string('pluginname', 'local_greetings'));
+$PAGE->set_heading(get_string('pluginname', 'local_timeline_std'));
 
 echo $OUTPUT->header();
 // Récupération du profile de l'utilisateur connecté
@@ -206,7 +206,7 @@ echo '</li>';
 echo '<li class="list-inline-item event-list">';
 echo '<div class="px-4">';
 echo '<div class="event-date bg-soft-warning text-warning">8 June</div>';
-echo html_writer::tag('h5', get_string('okok', 'local_greetings'), array('class' => 'font-size-16'));
+echo html_writer::tag('h5', get_string('okok', 'local_timeline_std'), array('class' => 'font-size-16'));
 echo '<p class="text-muted">Languages only differ in their pronunciation and their most common words.</p>';
 echo '<div>';
 echo '<a href="#" class="btn btn-primary btn-sm">Read more</a>';
@@ -224,7 +224,7 @@ echo '</div>';
 /*
 $messageform->display();
 
-$messageform = new local_greetings_message_form();
+$messageform = new local_timeline_std_message_form();
 
 
 if ($data = $messageform->get_data()) {
@@ -235,7 +235,7 @@ if ($data = $messageform->get_data()) {
         $record->message = $message;
         $record->timerendu = time();
 
-        $DB->insert_record('local_greetings_messages', $record);
+        $DB->insert_record('local_timeline_std_messages', $record);
     }
 }
 */
