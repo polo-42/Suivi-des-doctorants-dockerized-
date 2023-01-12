@@ -25,7 +25,7 @@ if (profile_user_record($USER->id)->type == "doctorant") {
         $record->id_phd = intval($USER->id);
         try {
             $DB->insert_record("local_select_supervisor", $record);
-            \core\notification::error("Vous avez sélectionner un superviseur");
+            \core\notification::success("Vous avez sélectionner un superviseur");
         } catch (dml_write_exception $dml_write_exception) {
             \core\notification::error("Vous avez déjà sélectionner ce superviseur");
             \core\notification::error($dml_write_exception->getMessage());
