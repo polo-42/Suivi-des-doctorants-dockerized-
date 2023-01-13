@@ -25,7 +25,7 @@
 require_once(__DIR__."../../../config.php");
 require_once("$CFG->dirroot/user/profile/lib.php");
 require_once('./class/program_form.php');
-require_once('./class/task.php');
+require_once('./class/program.php');
 
 $PAGE->set_url(new moodle_url($CFG->wwwroot.'/task_autocreation'));
 $PAGE->set_context(\context_system::instance()); // ici on utilise le contexte le plus haut
@@ -48,12 +48,15 @@ if ($programform->is_cancelled()) {
     echo $OUTPUT->render_from_template('local_task_autocreation/error',$params);
   }
   else{
-    foreach($content->children() as $node){
-      if ($node->getName() === "task"){
-        $newtask = task::fromnode($node);
-        var_dump($newtask);
-        echo "<br>";
-      }
+    $program = program::fromxml($content);
+    if ($program == null){
+      $params = [
+        "msg" => "<strong> ERREUR </strong> Le fichier XML n'a pas la bonne structure."
+      ];
+      echo $OUTPUT->render_from_template('local_task_autocreation/error',$params);
+    }
+    else{
+      $program->saveascourse();
     }
   }
 } else {

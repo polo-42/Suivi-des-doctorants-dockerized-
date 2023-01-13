@@ -22,4 +22,7 @@
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
- $string['titleos'] = 'Création de tâches';
+$string['titleos'] = 'Création de tâches';
+$string['submit'] = 'Soumettre le.a.s';
+$string['attend'] = 'Participer à';
+$string['defend'] = 'Défendre son.a.es';
