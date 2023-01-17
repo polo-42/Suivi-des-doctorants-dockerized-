@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE doctorate SYSTEM "doctorate.dtd">
+<doctorate>
+    <step stepID="step1">préparation de la thèse</step>
+    <step stepID="step2">rédaction de la thèse</step>
+    <step stepID="step3">correction de la thèse</step>
+    <step stepID="step4">soutenance de la thèse</step>
+    <step stepID="step5">cours et séminaires obligatoires</step>
+    <step stepID="step6">avancement des travaux</step>
+    <task taskID="task1" actor="student" validator="scientific_committee" step="step1">
+        <action type="submit">
+            <actionObject>choix d'un directeur de thèse</actionObject>
+        </action>
+        <timeout timescale="year">1</timeout>
+    </task>
+    <task taskID="task3" actor="student" validator="supervisor" step="step2">
+        <action type="submit">
+            <actionObject>rapport d'avancement de la thèse</actionObject>
+        </action>
+        <timeout>7</timeout>
+    </task>
+    <task taskID="task4" actor="student" validator="scientific_committee" step="step1">
+        <action type="submit">
+            <actionObject>sujet de thèse</actionObject>
+        </action>
+        <timeout>4</timeout>
+    </task>
+    <task taskID="task5" actor="supervisor" validator="scientific_committee" step="step3">
+        <action type="submit">
+            <actionObject>composition du jury</actionObject>
+        </action>
+        <timeout>8</timeout>
+    </task>
+    <task taskID="task6" actor="student" validator="jury" step="step2">
+        <action type="submit">
+            <actionObject>manuscrit de thèse</actionObject>
+        </action>
+        <timeout>9</timeout>
+    </task>
+    <task taskID="task7" actor="jury" validator="student" step="step3">
+        <action type="submit">
+            <actionObject>corrections et amendements souhaité pour le manuscrit</actionObject>
+        </action>
+        <timeout trigger="task6" timescale="month">3</timeout>
+    </task>
+    <task taskID="task8" actor="student" validator="jury" step="step3">
+        <action type="submit">
+            <actionObject>version corrigée et amendée du manuscrit</actionObject>
+        </action>
+        <timeout trigger="task7" timescale="month">6</timeout>
+    </task>
+    <task taskID="task9" actor="student" validator="jury" step="step4">
+        <action type="defend">
+            <actionObject>soutenance publique</actionObject>
+        </action>
+        <timeout trigger="task8" timescale="month">3</timeout>
+    </task>
+    <task taskID="task10" actor="jury" validator="student" step="step4">
+        <action type="submit">
+            <actionObject>rapport final</actionObject>
+        </action>
+        <timeout trigger="task9" timescale="day">30</timeout>
+    </task>
+    <task taskID="task11" actor="student" step="step5">
+        <action type="attend">
+            <actionObject>Cours : "Design Science for Research"</actionObject>
+        </action>
+        <timeout timescale="year">1</timeout>
+    </task>
+    <task taskID="task12" actor="student" step="step5">
+        <action type="attend">
+            <actionObject>Cours : "State of the art and article presentations"</actionObject>
+        </action>
+        <timeout timescale="year">1</timeout>
+    </task>
+    <task taskID="task13" actor="student" step="step5">
+        <action type="attend">
+            <actionObject>Cours : "Writing scientific paper"</actionObject>
+        </action>
+        <timeout timescale="year">1</timeout>
+    </task>
+    <task taskID="task14" actor="student" step="step5">
+        <action type="attend">
+            <actionObject>5 jours de séminaires scientifique avancé</actionObject>
+        </action>
+        <timeout>9</timeout>
+    </task>
+    <task taskID="task15" actor="student" validator="scientific_committee" step="step6"> 
+        <action type="submit">
+            <actionObject>Rapport annuel</actionObject>
+        </action>
+        <timeout timescale="year">1</timeout>
+    </task>
+    <task taskID="task16" actor="student" validator="scientific_committee" step="step6">
+        <action type="submit">
+            <actionObject>Rapport annuel</actionObject>
+        </action>
+        <timeout timescale="year">2</timeout>
+    </task>
+    <task taskID="task17" actor="student" validator="scientific_committee" step="step6">
+        <action type="submit">
+            <actionObject>Rapport annuel</actionObject>
+        </action>
+        <timeout timescale="year">3</timeout>
+    </task>
+    <task taskID="task18" actor="student" validator="scientific_committee" step="step6">
+        <action type="submit">
+            <actionObject>Rapport annuel</actionObject>
+        </action>
+        <timeout timescale="year">4</timeout>
+    </task>
+    <task taskID="task19" actor="student" validator="scientific_committee" step="step6">
+        <action type="submit">
+            <actionObject>Rapport annuel</actionObject>
+        </action>
+        <timeout timescale="year">5</timeout>
+    </task>
+</doctorate>
