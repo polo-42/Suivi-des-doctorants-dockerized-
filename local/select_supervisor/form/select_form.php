@@ -13,7 +13,6 @@ class local_select_supervisor_select_form extends moodleform
         $options = array();
         foreach ($supervisors as $s) {
             $options[$s->id] = $s->firstname . " " . $s->lastname;
-            //array_push($options, $s->id, $s->firstname . " " . $s->lastname);
         }
         $select_form->addElement('select', 'supervisor', get_string('message', 'local_select_supervisor'), $options);
         $select_form->setType('supervisor', PARAM_TEXT);
