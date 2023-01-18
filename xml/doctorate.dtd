@@ -1,4 +1,6 @@
 <!ELEMENT doctorate (step*,task+)>
+<!ATTLIST doctorate doctorateID ID #REQUIRED>
+<!ATTLIST doctorate nameDoctorate CDATA #REQUIRED>
 
 <!ELEMENT step (#PCDATA)>
 <!ATTLIST step stepID ID #REQUIRED>
@@ -11,8 +13,10 @@
 
 <!ELEMENT action (actionObject)>
 <!ATTLIST action type (submit|attend|defend) #REQUIRED>
-<!ATTLIST action ressources CDATA #IMPLIED>
+<!ATTLIST action resources CDATA #IMPLIED>
 <!ELEMENT actionObject (#PCDATA)>
+
+<!ELEMENT description (#PCDATA)>
 
 <!ELEMENT timeout (#PCDATA)>
 <!ATTLIST timeout trigger IDREF #IMPLIED>
