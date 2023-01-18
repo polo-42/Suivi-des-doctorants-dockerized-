@@ -54,6 +54,10 @@ class step{
         return $this->id;
     }
 
+    /**
+     * Summary of getsection 
+     * @return object a section for a moodle course
+     */
     public function getsection() : object{
         return $this->sectionstep;
     }

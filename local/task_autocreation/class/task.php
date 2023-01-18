@@ -1,33 +1,44 @@
 <?php
-class task{
+require_once("$CFG->dirroot/availability/classes/tree.php");
+require_once("$CFG->dirroot/availability/condition/relativedate/classes/condition.php");
 
+class task{
     private $id;
     private $name;
     private $description;
     private $type;
     private $timeout;
-    private $nexttask;
+    private $previoustaskid;
     private $stepid;
     private $moduletask;
 
-
-    public function __construct(string $id,string $name,string $description = "", string $type, int $timeout, self|null $nexttask, string $stepid){
+    /**
+     * Summary of __construct
+     * @param string $id
+     * @param string $name
+     * @param string $description
+     * @param string $type
+     * @param int $timeout
+     * @param string|null $previoustaskid
+     * @param string $stepid
+     */
+    public function __construct(string $id,string $name,string $description, string $type, int $timeout, ?string $previoustaskid, string $stepid){
         $this->id = $id;
         $this->name = $name;
         $this->description = $description;
         $this->type = $type;
         $this->timeout = $timeout;
-        $this->$nexttask = $nexttask;
+        $this->previoustaskid = $previoustaskid;
         $this->stepid = $stepid;
     }
     
 
-     /**
+    /**
      * Summary of fromnode : create task from a xml node
      * @param SimpleXMLElement $node a node that represent a task
      * @return task
      */
-    public static function fromnode(SimpleXMLElement $node,task $nexttask = null) : task{
+    public static function fromnode(SimpleXMLElement $node) : task{
         // attributes from node task in xml file
         $id = strval($node['taskID']);
         $stepid = strval($node['step']);
@@ -38,26 +49,35 @@ class task{
         // children from node task in xml file
         $action = $node->action;
         $type = strval($action['type']);
-        $actionobject = strval($node->actionObject);
-
+        $actionobject = strval($action->actionObject);
         $description = strval($node->description);
 
         $timeout = $node->timeout;
-        $timeout->timescale = ($timeout["timescale"] == "") ? "semester" : strval($node["timescale"]);
-        $timeamount = strval($timeout);
-        $previoustaskid = strval($node['trigger']);
-
-        $instance = new self($id,$actionobject,$description,$type,$timeamount,null,$stepid);
+        $previoustaskid = isset($timeout['trigger']) ? strval($timeout['trigger']) : null;
+        $timeamount = intval($timeout);
+        $timescale = isset($timeout["timescale"]) ? strval($timeout["timescale"]) : "semester";
+        $instance = new self($id,$actionobject,$description,$type,self::computeduedate($timeamount,$timescale),$previoustaskid,$stepid);
 
         return $instance;
     }
 
-    public function saveasmodule(object $course,array $steps) : void {
+    
+    /**
+     * Summary of saveasmodule
+     * @param object $course
+     * @param array $steps
+     * @param task|null $previoustask
+     * @return void
+     */
+    public function saveasmodule(object $course,array $steps,?self $previoustask) : void {
         $datamodule = $this->getmoduleinfo();
         $datamodule->duedate = $this->getduetime();
         $datamodule->gradingduedate = $datamodule->duedate;  
         $datamodule->course = $course->id;
         $datamodule->section = $steps[$this->getstep()]->getsection()->section;
+        if (! is_null($this->getprevioustaskid())){
+            $datamodule->availability = $this->createrelativedate($previoustask);
+        }
         $this->moduletask = create_module($datamodule);
     }
 
@@ -69,13 +89,6 @@ class task{
         return $this->id;
     }
 
-    /**
-     * Summary of getnext : return next identifier task (which is triggered by this)
-     * @return string|null
-     */
-    public function getnext() : string|null{
-        return $this->nexttask;
-    }
     /**
      * Summary of gettype : action type is a member of (submit,defend,attend)
      * @return string
@@ -100,11 +113,26 @@ class task{
         return $this->stepid;
     }
     /**
-     * Summary of getduetime : 
-     * @return int
+     * Summary of getduetime 
+     * @return int duetime in format unix timestamp
      */
     public function getduetime() : int{
         return $this->timeout;
+    }
+
+    /**
+     * Summary of getprevioustaskid
+     * @return string|null
+     */
+    public function getprevioustaskid() : ?string{
+        return $this->previoustaskid;
+    }
+    /**
+     * Summary of getmodule
+     * @return object a module from a moodle course
+     */
+    public function getmodule() : object{
+        return $this->moduletask;
     }
 
     /**
@@ -114,7 +142,15 @@ class task{
      */
     private function getmoduleinfo() : object{
         $datamodule = new stdClass();
-        $datamodule->modulename = 'assign';
+        if ($this->gettype() === 'submit'){
+            $datamodule->modulename = 'assign';
+        }
+        elseif ($this->gettype() === 'attend'){
+            $datamodule->modulename = 'assign';
+        }
+        elseif ($this->gettype() === 'defend'){
+            $datamodule->modulename = 'assign';
+        }
         $datamodule->name = strval($this->getname());
         $datamodule->visible = 1;
         $datamodule->introeditor = ['text' => $datamodule->name,'format' => 1];
@@ -124,11 +160,10 @@ class task{
         $datamodule->sendstudentnotifications = 1;
         $datamodule->submissiondrafts = 1;
         $datamodule->requiresubmissionstatement = 1;
-        $datamodule->allowsubmissionsfromdate = 0;
+        $datamodule->allowsubmissionsfromdate = 1;
         $datamodule->grade = 0;
         $datamodule->completionsubmit = 1;
         $datamodule->cutoffdate = 0;
-        $datamodule->gradingduedate = $datamodule->duedate;
         $datamodule->teamsubmission = 0;
         $datamodule->requireallteammemberssubmit = 0;
         $datamodule->blindmarking = 0;
@@ -139,16 +174,50 @@ class task{
         $datamodule->markingworkflow = 0;
         $datamodule->markingallocation = 0;
         $datamodule->preventsubmissionnotingroup = 0;
-        if ($this->gettype() === 'submit'){
-            $datamodule->modulename = 'assign';
-        }
-        elseif ($this->gettype() === 'attend'){
-            $datamodule->modulename = 'assign';
-        }
-        elseif ($this->gettype() === 'defend'){
-            $datamodule->modulename = 'assign';
-        }
-       
+        $datamodule->assignsubmission_file_enabled = 1;
+        $datamodule->assignsubmission_file_maxfiles = 1;
+        $datamodule->assignsubmission_file_maxsizebytes = 104857600;
+        $datamodule->activityformat = 1;
+
         return $datamodule;
+    }
+
+    /**
+     * Summary of createrelativedate : create a relative availability from another module
+     * @param task $previoustask 
+     * @return string
+     */
+    private function createrelativedate(self $previoustask) : string{
+        $restriction = [(object)[
+            "type" => "relativedate",
+            "n" => 0,
+            "d" => 0,
+            "s" => 7,
+            "m" => $previoustask->getmodule()->coursemodule
+        ]];
+        $restriction = \core_availability\tree::get_root_json($restriction); 
+        return json_encode($restriction);
+    }
+
+    /**
+     * Summary of computeduedate
+     * @param int $timeamount 
+     * @param string $timescale part of (semester,year,month,day)
+     * @return int unix timestamp due date
+     */
+    private static function computeduedate(int $timeamount, string $timescale = "semester") : int{
+        if ($timescale === "year"){
+            return strtotime("+ $timeamount year");
+        }
+        elseif($timescale === "semester"){
+            $t = $timeamount * 6;
+            return strtotime("+ $t month");
+        }
+        elseif($timescale === "month"){
+            return strtotime("+ $timeamount month");
+        }
+        else{
+            return strtotime("+ $timeamount day");
+        }
     }
 }
