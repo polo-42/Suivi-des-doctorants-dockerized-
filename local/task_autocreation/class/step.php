@@ -1,9 +1,9 @@
 <?php
-
 class step{
 
     private $id;
     private $name;
+    private $sectionstep;
 
     /**
      * Summary of __construct
@@ -26,16 +26,35 @@ class step{
     }
 
     /**
-     * 
-     * 
+     * Summary of saveassection : save a step as a section in a moodle course
+     * @param object $course
+     * @return void
      */
-    public function getName() : string{
+    public function saveassection(object $course) : void{
+        $datastep = new stdClass();
+        $datastep->name = $this->getname();
+        $section = course_create_section($course);
+        course_update_section($course, $section, $datastep);
+        $this->sectionstep = $section;
+    }
+
+    /**
+     * Summary of getname
+     * @return string
+     */
+      public function getname() : string{
         return $this->name;
     }
+
     /**
-     * 
+     * Summary of getid
+     * @return string
      */
-    public function getId() : string{
+    public function getid() : string{
         return $this->id;
+    }
+
+    public function getsection() : object{
+        return $this->sectionstep;
     }
 }
