@@ -1,3 +1,6 @@
+<head>
+    <link rel="stylesheet" href="style.css">
+</head>
 <?php
 // This file is part of Moodle - https://moodle.org/
 //
@@ -20,7 +23,8 @@
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-global $CFG, $DB, $PAGE, $SITE, $OUTPUT, $USER;
+global $CFG, $DB, $PAGE, $SITE, $OUTPUT, $USER, $SESSION;
+
 
 require_once('../../config.php');
 require_once("$CFG->dirroot/user/profile/lib.php");
@@ -33,145 +37,98 @@ $PAGE->set_pagelayout('standard');
 $PAGE->set_title($SITE->fullname);
 $PAGE->set_heading(get_string('pluginname', 'local_timeline_std'));
 
-echo $OUTPUT->header();
-
 // Récupération du profile de l'utilisateur connecté
 $user_profile = profile_user_record($USER->id);
+
 if ($user_profile->type === "doctorant") {
-    $timeline_data = display_timeline();
+
+    // date d'admission et date actuelle.
+    $adm_date = new DateTime("@$user_profile->admdate");
+    $today_date = date_create("now");
+    // modifier ça avec une date format dd/mm/yyyy, par exemple date_create("01/23/2025")
+    // et voir la différence
+
+    if($today_date < $adm_date){
+        die(get_string('notyet', 'local_timeline_std'));
+    }
+    else{
+        $number_of_passed_semester = get_number_of_semesters($adm_date, $today_date);
+        $raw_interval = date_diff($adm_date, $today_date);
+        $number_of_passed_month = $raw_interval->m + ($raw_interval->y * 12);
+        $isSesmesterView = true;
+        $number_vertical_elements = 4;
+
+
+        //initialisation des paramtres de la timeline horizontale, par défaut on l'affiche à la vue semestrielle, de semestre 0 à semestre 3.
+
+
+        $start = 0;
+        $end = 9;
+
+        if(isset($_POST["vue"])){
+            if($_POST["vue"]=="mensuelle"){
+                $isSesmesterView = false;
+            }
+            elseif($_POST["vue"]=="semestrielle"){
+                $isSesmesterView = true;
+            }
+            else{
+                $isSesmesterView = true;
+            }
+        }
+
+        else{
+            $isSesmesterView = true;
+        }
+
+        if(!$isSesmesterView){
+            $start = 0;
+            $end = 9*12;
+        }
+
+        // récupération des données de la bd pour la timeline verticale
+        $timeline_data = display_timeline_vr($number_vertical_elements, $today_date);
+        
+        //préparation et création de l'objet à envoyer dans mustache
+        $vue = new stdClass();
+        $vue->goback=get_string('goback', 'local_timeline_std');
+        $vue->monthviewshort=get_string('monthviewshort', 'local_timeline_std');
+        $vue->semesterviewshort=get_string('semesterviewshort', 'local_timeline_std');
+        $vue->isSemesterView=$isSesmesterView;
+        if($isSesmesterView){
+            $hr_timeline_data = display_timeline_hr($start + $number_of_passed_semester, $end + $number_of_passed_semester, $adm_date, $isSesmesterView);
+            $vue->view=get_string('semesterview', 'local_timeline_std');
+            $vue->name=get_string('semester', 'local_timeline_std');
+        }
+        else{
+            $hr_timeline_data = display_timeline_hr($start + $number_of_passed_month, $end + $number_of_passed_month, $adm_date, $isSesmesterView);
+            $vue->view=get_string('monthview', 'local_timeline_std');
+            $vue->name=get_string('month', 'local_timeline_std');
+        }
+
+        $params_timeline_vr = [
+            'etapes_vr' => $timeline_data,
+        ];
+        $params_timeline_hr = [
+            'number_of_elements' => range($start,$end),
+            'colonne' => $hr_timeline_data,
+            'view_title' => $vue,
+        ];
+        
+        $params_timeline_overview = [
+            'vertical_timeline' => $params_timeline_vr,
+            'horizontal_timeline' => $params_timeline_hr
+        ];
+
+        echo $OUTPUT->header();
+
+        echo $OUTPUT->render_from_template('local_timeline_std/main', $params_timeline_overview);
+
+        echo $OUTPUT->footer();
+    }
+    
 }
 else{
-    die("Vous n'êtes pas autorisé à visiter cette page");
-}
-$params = [
-    'activities' => $timeline_data,
-  ];
-echo $OUTPUT->render_from_template('local_timeline_std/timeline_overview', $params);
-
-
-/*
- echo '<div class="vertical-timeline-item vertical-timeline-element">';
- echo '<div>';
- echo '<span class="vertical-timeline-element-icon bounce-in">';
- echo '<i class="badge badge-dot badge-dot-xl badge-success"> </i>';
- echo '</span>';
- echo '<div class="vertical-timeline-element-content bounce-in">';
- echo '<h4 class="timeline-title">Purchase new hosting plan</h4>';
- echo '<p>Purchase new hosting plan as discussed with development team, today at <a href="javascript:void(0);" data-abc="true">10:00 AM</a></p>';
- echo '<span class="vertical-timeline-element-date">10:30 PM</span>';
- echo '</div>';
- echo '</div>';
- echo '</div>';
-
- echo '<div class="vertical-timeline-item vertical-timeline-element">';
- echo '<div>';
- echo '<span class="vertical-timeline-element-icon bounce-in">';
- echo '<i class="badge badge-dot badge-dot-xl badge-warning"> </i>';
- echo '</span>';
- echo '<div class="vertical-timeline-element-content bounce-in">';
- echo '<p>Another conference call today, at <b class="text-danger">11:00 AM</b></p>';
- echo '<p>Yet another one, at <span class="text-success">1:00 PM</span></p>';
- echo '<span class="vertical-timeline-element-date">12:25 PM</span>';
- echo '</div>';
- echo '</div>';
- echo '</div>';
- echo '';
- echo '';
-
- echo '<div class="vertical-timeline-item vertical-timeline-element">';
- echo '<div>';
- echo '<span class="vertical-timeline-element-icon bounce-in">';
- echo '<i class="badge badge-dot badge-dot-xl badge-warning"> </i>';
- echo '</span>';
- echo '<div class="vertical-timeline-element-content bounce-in">';
- echo '<p>Another conference call today, at <b class="text-danger">11:00 AM</b></p>';
- echo '<p>Yet another one, at <span class="text-success">1:00 PM</span></p>';
- echo '<span class="vertical-timeline-element-date">12:25 PM</span>';
- echo '</div>';
- echo '</div>';
- echo '</div>';
- echo '';
- echo '';
- echo '';
- echo '';
-*/
-/*
-foreach ($messages as $m) {
-    echo '<li class="list-inline-item event-list">';
-    echo '<div class="px-4">';
-    echo '<div class="event-date bg-soft-primary text-primary">';
-    //echo html_writer::tag('h5', userdate($m->timerendu), array('class' => 'font-size-16'));
-    echo userdate($m->timerendu);
-    echo '</div>';
-    echo html_writer::tag('h5', $m->message, array('class' => 'font-size-16'));
-    echo '<p class="text-muted">It will be as simple as occidental in fact it will be Occidental Cambridge friend</p>';
-    echo '<div>';
-    echo '<a href="#" class="btn btn-primary btn-sm">Read more</a>';
-    echo '</div>';
-    echo '</div>';
-    echo '</li>';
-
-    echo html_writer::start_tag('div', array('class' => 'card'));
-    echo html_writer::start_tag('div', array('class' => 'card-body'));
-    echo html_writer::tag('p', $m->message, array('class' => 'card-text'));
-    echo html_writer::start_tag('p', array('class' => 'card-text'));
-    echo html_writer::tag('small', userdate($m->timerendu), array('class' => 'text-muted'));
-    echo html_writer::end_tag('p');
-    echo html_writer::end_tag('div');
-    echo html_writer::end_tag('div');
+    die(get_string('noaccesspage', 'local_timeline_std'));
 }
 
-
-
-
-echo '<li class="list-inline-item event-list">';
-echo '<div class="px-4">';
-echo '<div class="event-date bg-soft-success text-success">5 June</div>';
-echo '<h5 class="font-size-16">Event Two</h5>';
-echo '<p class="text-muted">Everyone realizes why a new common language one could refuse translators.</p>';
-echo '<div>';
-echo '<a href="#" class="btn btn-primary btn-sm">Read more</a>';
-echo '</div>';
-echo '</div>';
-echo '</li>';
-
-echo '<li class="list-inline-item event-list">';
-echo '<div class="px-4">';
-echo '<div class="event-date bg-soft-danger text-danger">7 June</div>';
-echo '<h5 class="font-size-16">Event Three</h5>';
-echo '<p class="text-muted">If several languages coalesce the grammar of the resulting simple and regular</p>';
-echo '<div>';
-echo '<a href="#" class="btn btn-primary btn-sm">Read more</a>';
-echo '</div>';
-echo '</div>';
-echo '</li>';
-echo '<li class="list-inline-item event-list">';
-echo '<div class="px-4">';
-echo '<div class="event-date bg-soft-warning text-warning">8 June</div>';
-echo html_writer::tag('h5', get_string('okok', 'local_greetings'), array('class' => 'font-size-16'));
-echo '<p class="text-muted">Languages only differ in their pronunciation and their most common words.</p>';
-echo '<div>';
-echo '<a href="#" class="btn btn-primary btn-sm">Read more</a>';
-echo '</div>';
-echo '</div>';
-echo '</li>';*/
-
-/*
-$messageform->display();
-
-$messageform = new local_greetings_message_form();
-
-
-if ($data = $messageform->get_data()) {
-    $message = required_param('message', PARAM_TEXT);
-
-    if (!empty($message)) {
-        $record = new stdClass;
-        $record->message = $message;
-        $record->timerendu = time();
-
-        $DB->insert_record('local_greetings_messages', $record);
-    }
-}
-*/
-echo $OUTPUT->footer();

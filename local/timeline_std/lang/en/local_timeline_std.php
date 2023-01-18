@@ -26,12 +26,26 @@
 defined('MOODLE_INTERNAL') || die();
 
 $string['pluginname'] = 'Timeline du doctorant';
-$string['greetinguser'] = 'Greetings, user.';
-$string['greetingloggedinuser'] = 'Greetings, {$a}.';
-$string['greetinguserau'] = 'Hello, {$a}.';
-$string['greetinguseres'] = 'Hola, {$a}.';
-$string['greetinguserfj'] = 'Bula, {$a}.';
-$string['greetingusernz'] = 'Kia Ora, {$a}.';
-$string['yourmessage'] = 'Your message';
-$string['submit'] = 'submit';
-$string['okok'] = 'OODAC BABI';
+$string['monthview'] = 'Vue Mensuelle';
+$string['semesterview'] = 'Vue Semestrielle';
+$string['month'] = 'Mois';
+$string['semester'] = 'Semestre';
+$string['goback'] = 'Revenir au début';
+$string['monthviewshort'] = 'Mensuelle';
+$string['semesterviewshort'] = 'Semestrielle';
+$string['deadlineover'] = "date de rendu passé!";
+$string['todaydeadline'] = "à rendre aujourd'hui";
+$string['daysdeadline'] = " jours restants";
+$string['daydeadline'] = "1 jour restant";
+$string['monthsdeadline'] = " mois restants";
+$string['monthdeadline'] = "1 mois restant";
+$string['weeksdeadline'] = " semaines restantes";
+$string['weekdeadline'] = "1 semaine restante";
+$string['semestersdeadline'] = " semestres restants";
+$string['semesterdeadline'] = "1 semestre restant";
+$string['nodata'] = "Aucune date de rendu dans cette période.  ";
+$string['refresh'] = "Rafraîchir";
+$string['noaccesspage'] = "Vous n'êtes pas autorisé à visiter cette page.";
+$string['notyet'] = "Vous n'avez pas encore commencé votre programme.";
+
+
