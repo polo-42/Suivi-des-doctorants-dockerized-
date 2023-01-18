@@ -50,6 +50,7 @@ foreach ($students as $st) {
             echo("Etape : " . $stwt->step_name . "<br>");
             echo("Tâche : " . $stwt->description . "<br>");
             echo("A faire le : " . $stwt->duedate . "<br>");
+            echo("Lien : " . $stwt->link . "<br>");
             echo("</li>");
         }
         echo("<hr style='background-color: #0a4b84'>");

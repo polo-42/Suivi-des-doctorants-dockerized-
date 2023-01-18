@@ -42,6 +42,8 @@ function get_timeline_std($std_id)
         $task_object->step_name = $step->name;
         $task_object->description = $step->intro;
         $task_object->duedate = userdate($step_duedate);
+        $step_id_for_link = $DB->get_field("course_modules", "id", ["instance" => $step->id, "course" => $doctorate_step_table_id]);
+        $task_object->link = "../../mod/assign/view.php?=" . $step_id_for_link;
         $task_object->color = null;
         $task_completion_sql = "SELECT completionstate, timemodified
                                 FROM {course_modules_completion} as cmp, {course_modules} as cm
