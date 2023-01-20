@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE doctorate SYSTEM "doctorate.dtd">
+<doctorate doctorateID="PhD_SDS_SISS" nameDoctorate="Programme doctorale SI en Science de la société">
+    <step stepID="step1">préparation de la thèse</step>
+    <step stepID="step2">rédaction de la thèse</step>
+    <step stepID="step3">correction de la thèse</step>
+    <step stepID="step4">soutenance de la thèse</step>
+    <step stepID="step5">cours et séminaires obligatoires</step>
+    <step stepID="step6">avancement des travaux</step>
+    <task taskID="task1" actor="student" validator="scientific_committee" step="step1">
+        <action type="submit">
+            <actionObject>choix d'un directeur de thèse</actionObject>
+        </action>
+        <description>Sont habilités à diriger des thèses : les membres de la Faculté ayant, au moment de l’admission du candidat, la qualité de professeur ordinaire, adjoint, titulaire, assistant, associé ou de maître d'enseignement et de recherche ainsi que, de cas en cas sur décision du Collège des professeurs, de chargé de cours. Une co-direction peut être autorisée ; dans ce cas, l’un des co-directeurs, au moins, doit être membre de la Faculté. Dans le cas d’un doctorat sans mention, la co-direction est la règle. Lors de l'admission du candidat comme doctorant, le Doyen confirme le directeur ou les co-directeurs de thèse dans leur fonction. Un changement de directeur de thèse ne peut intervenir que pour de justes motifs et moyennant l’autorisation exceptionnelle du Doyen sur préavis du Comité scientifique. Le Comité scientifique peut exiger que le doctorant soit accompagné par un Comité de thèse comprenant un ou plusieurs professeurs en sus du directeur. Lorsque le Directeur de thèse cesse son activité à la Faculté, un co-directeur nommé et en fonction à la Faculté doit être désigné par le Doyen pour garantir le suivi de la thèse en Faculté</description>
+        <timeout timescale="year">1</timeout>
+    </task>
+    <task taskID="task2" actor="student" validator="scientific_committee" step="step1">
+        <action type="submit">
+            <actionObject>sujet de thèse</actionObject>
+        </action>
+        <description>Le sujet de thèse, défini d’entente entre le Directeur de thèse et le doctorant, et le cas échéant le Comité de thèse, doit être présenté, pour approbation, au Collège des professeurs de la Faculté dans le délai fixé par le Comité scientifique mais au maximum quatre semestres après l'admission du doctorant. La thèse peut être rédigée dans l'une des langues officielles de la Suisse ou en anglais. Dans le cas où elle est rédigée dans une autre langue que le français, la thèse doit comprendre un résumé en français.</description>
+        <timeout>4</timeout>
+    </task>
+    <task taskID="task3" actor="supervisor" validator="scientific_committee" step="step3">
+        <action type="submit">
+            <actionObject>composition du jury</actionObject>
+        </action>
+        <description>La composition du jury de thèse doit être transmise par le Directeur de thèse au Doyen au plus tard au cours du 8ème semestre d'études. Le jury de thèse comprend le Directeur de thèse, le Président du jury et au moins 2 jurés dont un membre extérieur. Les jurés membres de l’Université de Genève doivent être titulaires d’un doctorat et exercer une activité régulière à l’Université de Genève. En règle générale, le membre extérieur doit être docteur mais, avec l’approbation du Collège des professeurs de la Faculté, toute personne dont les compétences la désignent tout particulièrement peut être autorisée à siéger dans le jury de thèse. Le Président du jury est désigné par le Collège des professeurs de la Faculté. Il doit être nommé au sein de la Faculté, en principe comme professeur ordinaire, et ne peut en aucun cas être le Directeur de thèse.</description>
+        <timeout>8</timeout>
+    </task>
+    <task taskID="task4" actor="student" validator="jury" step="step2">
+        <action type="submit">
+            <actionObject>manuscrit de thèse</actionObject>
+        </action>
+        <description>Le manuscrit de thèse doit être remis par le doctorant à chaque membre du jury au plus tard au cours du neuvième semestre d’études.</description>
+        <timeout>9</timeout>
+    </task>
+    <task taskID="task5" actor="jury" validator="student" step="step3">
+        <action type="submit">
+            <actionObject>corrections et amendements souhaité pour le manuscrit</actionObject>
+        </action>
+        <description>Dans les trois mois qui suivent la réception du manuscrit de thèse, les membres du jury et le doctorant doivent débattre du travail selon les modalités (colloque ou à titre exceptionnel vidéo conférence) fixées par le Président du jury. </description>
+        <timeout trigger="task6" timescale="month">3</timeout>
+    </task>
+    <task taskID="task6" actor="student" validator="jury" step="step3">
+        <action type="submit">
+            <actionObject>version corrigée et amendée du manuscrit</actionObject>
+        </action>
+        <description>À l’issue de ce débat, le Président du jury communique par écrit au doctorant la liste des éventuelles corrections et amendements que le jury souhaite voir apporter au manuscrit. Il fixe au doctorant un délai ne pouvant excéder six mois dans le cadre de son délai maximum d’études pour remettre un nouveau manuscrit définitif.</description>
+        <timeout trigger="task7" timescale="month">6</timeout>
+    </task>
+    <task taskID="task7" actor="student" validator="jury" step="step4">
+        <action type="defend">
+            <actionObject>soutenance publique</actionObject>
+        </action>
+        <description>La date de la soutenance publique de la thèse est fixée par le Président du jury dans un délai maximum de trois mois après l’approbation du manuscrit définitif par le jury et sous réserve de l’accomplissement des formalités liées au dépôt de la thèse. La soutenance a lieu dans la langue de la thèse.</description>
+        <timeout trigger="task8" timescale="month">3</timeout>
+    </task>
+    <task taskID="task8" actor="jury" validator="student" step="step4">
+        <action type="submit">
+            <actionObject>rapport final</actionObject>
+        </action>
+        <description>À l’issue de la soutenance publique et des délibérations, le jury décerne le grade de docteur. Le Président du jury établit son rapport final dans un délai maximum de 30 jours. Ce rapport est remis au Doyen qui le transmet ensuite au docteur. Le diplôme de docteur est décerné par l’Université de Genève.</description>
+        <timeout trigger="task9" timescale="day">30</timeout>
+    </task>
+    <task taskID="task9" actor="student" step="step5">
+        <action type="attend">
+            <actionObject>Cours : "Design Science for Research"</actionObject>
+        </action>
+        <description>A course similar to Design Science Research can be taken at other venues; the PhD scientific committee must validate the alternative choice. This course must be taken during the first year of the PhD. </description>
+        <timeout timescale="year">1</timeout>
+    </task>
+    <task taskID="task11" actor="student" step="step5">
+        <action type="attend">
+            <actionObject>Cours : "State of the art and article presentations"</actionObject>
+        </action>
+        <description>This course consists in assignments to complete within three years of the beginning of the PhD.</description>
+        <timeout timescale="year">3</timeout>
+    </task>
+    <task taskID="task12" actor="student" step="step5">
+        <action type="attend">
+            <actionObject>Cours : "Writing scientific paper"</actionObject>
+        </action>
+        <description>This course consists in assignments to complete within three years of the beginning of the PhD.</description>
+        <timeout timescale="year">3</timeout>
+    </task>
+    <task taskID="task13" actor="student" step="step5">
+        <action type="attend">
+            <actionObject>5 jours de séminaires scientifique avancé</actionObject>
+            <description>Before the completion of their PhD thesis, PhD students are required to attend at least 5 full days of one or more of the following advanced scientific seminars (such as those proposed by CUSO Doctoral School of Informatics), academic summer schools, international workshops or scientific conferences on an information systems topic, proposed at the University of the Geneva or organized by another established and research-oriented institution in Switzerland or abroad.</description>
+        </action>
+        <timeout>9</timeout>
+    </task>
+    <task taskID="task14" actor="student" validator="supervisor" step="step6"> 
+        <action type="submit">
+            <actionObject>Rapport annuel</actionObject>
+        </action>
+        <description>Le doctorant remet, dans le courant du 12ème mois suivant son admission un rapport sur l’état d’avancement de ses travaux à son Directeur de thèse ainsi que le cas échéant au Comité de thèse.</description>
+        <timeout trigger="task15" timescale="year">1</timeout>
+    </task>
+    <task taskID="task15" actor="supervisor" validator="student" step="step6">
+        <action type="submit">
+            <actionObject>validation du rapport d'avancement de la thèse</actionObject>
+        </action>
+        <description>Le Directeur de thèse (Comité de thèse) donne son avis au doctorant dans un délai d’un mois. En cas d’avis favorable, le Directeur de thèse en informe le Doyen et le Comité scientifique.</description>
+        <timeout timescale="month">1</timeout>
+    </task>
+    <task taskID="task16" actor="student" validator="supervisor" step="step6">
+        <action type="submit">
+            <actionObject>Rapport annuel</actionObject>
+        </action>
+        <description>Le doctorant remet annuellement un rapport sur l’état d’avancement de ses travaux à son Directeur de thèse ainsi que le cas échéant au Comité de thèse.</description>
+        <timeout trigger="task17" timescale="year">2</timeout>
+    </task>
+    <task taskID="task17" actor="supervisor" validator="student" step="step6">
+        <action type="submit">
+            <actionObject>validation du rapport d'avancement de la thèse</actionObject>
+        </action>
+        <description>Le Directeur de thèse (Comité de thèse) donne son avis au doctorant dans un délai d’un mois. En cas d’avis favorable, le Directeur de thèse en informe le Doyen et le Comité scientifique.</description>
+        <timeout timescale="month">1</timeout>
+    </task>
+    <task taskID="task18" actor="student" validator="supervisor" step="step6">
+        <action type="submit">
+            <actionObject>Rapport annuel</actionObject>
+        </action>
+        <description>Le doctorant remet annuellement un rapport sur l’état d’avancement de ses travaux à son Directeur de thèse ainsi que le cas échéant au Comité de thèse.</description>
+        <timeout trigger="task19" timescale="year">3</timeout>
+    </task>
+    <task taskID="task19" actor="supervisor" validator="student" step="step6">
+        <action type="submit">
+            <actionObject>validation du rapport d'avancement de la thèse</actionObject>
+        </action>
+        <description>Le Directeur de thèse (Comité de thèse) donne son avis au doctorant dans un délai d’un mois. En cas d’avis favorable, le Directeur de thèse en informe le Doyen et le Comité scientifique.</description>
+        <timeout timescale="month">1</timeout>
+    </task>
+    <task taskID="task20" actor="student" validator="supervisor" step="step6">
+        <action type="submit">
+            <actionObject>Rapport annuel</actionObject>
+        </action>
+        <description>Le doctorant remet annuellement un rapport sur l’état d’avancement de ses travaux à son Directeur de thèse ainsi que le cas échéant au Comité de thèse.</description>
+        <timeout trigger="task21" timescale="year">4</timeout>
+    </task>
+    <task taskID="task21" actor="supervisor" validator="student" step="step6">
+        <action type="submit">
+            <actionObject>validation du rapport d'avancement de la thèse</actionObject>
+        </action>
+        <description>Le Directeur de thèse (Comité de thèse) donne son avis au doctorant dans un délai d’un mois. En cas d’avis favorable, le Directeur de thèse en informe le Doyen et le Comité scientifique.</description>
+        <timeout timescale="month">1</timeout>
+    </task>
+    <task taskID="task22" actor="student" validator="supervisor" step="step6">
+        <action type="submit">
+            <actionObject>Rapport annuel</actionObject>
+        </action>
+        <description>Le doctorant remet annuellement un rapport sur l’état d’avancement de ses travaux à son Directeur de thèse ainsi que le cas échéant au Comité de thèse.</description>
+        <timeout trigger="task23" timescale="year">5</timeout>
+    </task>
+    <task taskID="task23" actor="supervisor" validator="student" step="step6">
+        <action type="submit">
+            <actionObject>validation du rapport d'avancement de la thèse</actionObject>
+        </action>
+        <description>Le Directeur de thèse (Comité de thèse) donne son avis au doctorant dans un délai d’un mois. En cas d’avis favorable, le Directeur de thèse en informe le Doyen et le Comité scientifique.</description>
+        <timeout timescale="month">1</timeout>
+    </task>
+</doctorate>
