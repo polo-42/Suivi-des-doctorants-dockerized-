@@ -140,11 +140,19 @@
                         <tr style="display: table-cell; vertical-align: top">
                             {{#taches}}
                                 <th style="display: block; text-align: center; overflow: hidden;">{{no_data}}
-                                    <a href="{{{link}}}" class="bottom-cell" onclick='this.target="_blank"' style="color: #FEFEFE;">
+                                    <a href="{{{link}}}" class="bottom-cell" onclick='this.target="_blank"'
+                                       style="color: #FEFEFE;">
                                         <div class="bottom-card">
                                             {{fullname}}
                                         </div>
                                     </a>
+                                </th>
+                            {{/taches}}
+                            {{^taches}}
+                                <th style="display: block; text-align: center; overflow: hidden;" class="bottom-cell">
+                                    <div class="bottom-card" style="background-color: unset;!important; color: #DD0860;">
+                                        {{#str}}nodata, local_timeline_std{{/str}}
+                                    </div>
                                 </th>
                             {{/taches}}
                         </tr>
@@ -158,7 +166,7 @@
     <div class="container-fluid">
         <div class="main-card mb-3 card">
             <div class="card-body">
-                <h5 class="card-title">Tâches en cours</h5>
+                <h5 class="card-title">{{#str}}inprogesstitle, local_timeline_std{{/str}}</h5>
                 <div class="vertical-timeline vertical-timeline--animate vertical-timeline--one-column">
                     {{#etapes_vr}}
                         <div class="vertical-timeline-item vertical-timeline-element">

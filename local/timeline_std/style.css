@@ -171,3 +171,7 @@
 .container-fluid {
     padding: 0;
 }
+
+#page.drawers .main-inner {
+    margin-bottom: 10px;!important
+}
