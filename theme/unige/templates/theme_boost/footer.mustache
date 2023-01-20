@@ -1,0 +1,40 @@
+
+<footer id="page-footer" class="footer-popover my-footer" style="display: grid; justify-content: center; grid-template-columns: 60% 40%; max-width: none!important; margin-bottom: 10px; border-radius: 8px; background-color: #262626; color: #FEFEFE; padding: 0 20px">
+    <div class="" style="width:100%;">
+        {{# output.has_popover_links }}
+            <div class="footer-section p-3 border-bottom">
+                <div class="footer-support-link">Université de Genève</div>
+            </div>
+        {{/ output.has_popover_links }}
+        <div class="footer-section p-3 border-bottom">
+            <div class="logininfo">
+                {{{ output.login_info }}}
+            </div>
+            <div class="tool_usertours-resettourcontainer">
+            </div>
+
+            {{{ output.standard_footer_html }}}
+            {{{ output.standard_end_of_body_html }}}
+        </div>
+        <div class="footer-section p-3">
+            <div>{{#str}}poweredbymoodle, core{{/str}}</div>
+            {{#output.moodle_release}}
+                <div>
+                    {{#str}}version, core{{/str}} {{{ output.moodle_release }}}
+                </div>
+            {{/output.moodle_release}}
+        </div>
+    </div>
+
+    <div style="border-left: #FEFEFE 1px solid; display: grid; justify-content: center; align-items: center; grid-template-rows: 100%;">
+        <img src="/theme/unige/pix/logo_nav.png" class="logo-footer" alt="University of Geneva" style="height: 100px">
+    </div>
+
+    <div class="footer-content-debugging footer-dark bg-dark text-light">
+        <div class="container-fluid footer-dark-inner">
+            {{{ output.debug_footer_html }}}
+        </div>
+    </div>
+</footer>
+
+
