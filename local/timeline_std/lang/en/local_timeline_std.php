@@ -47,5 +47,6 @@ $string['nodata'] = "Aucune date de rendu dans cette période.  ";
 $string['refresh'] = "Rafraîchir";
 $string['noaccesspage'] = "Vous n'êtes pas autorisé à visiter cette page.";
 $string['notyet'] = "Vous n'avez pas encore commencé votre programme.";
+$string['inprogesstitle'] = "Tâches en cours";
 
 

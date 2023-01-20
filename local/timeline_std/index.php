@@ -37,8 +37,6 @@ $PAGE->set_pagelayout('standard');
 $PAGE->set_title($SITE->fullname);
 $PAGE->set_heading(get_string('pluginname', 'local_timeline_std'));
 
-echo $OUTPUT->header();
-
 // Récupération du profile de l'utilisateur connecté
 $user_profile = profile_user_record($USER->id);
 
@@ -62,25 +60,10 @@ if ($user_profile->type === "doctorant") {
 
 
         //initialisation des paramtres de la timeline horizontale, par défaut on l'affiche à la vue semestrielle, de semestre 0 à semestre 3.
-        if(isset($SESSION->timeline_start)){
-            if($SESSION->timeline_start < 0){
-                $start = 0;
-                $end = 3;
-                $SESSION->timeline_start = $start;
-                $SESSION->timeline_end = $end; 
-            }
-            else{
-                $start = $SESSION->timeline_start;
-                $end = $SESSION->timeline_end; 
-            }
-        
-        }
-        else{
-            $start = 0;
-            $end = 3;
-            $SESSION->timeline_start = $start;
-            $SESSION->timeline_end = $end; 
-        }
+
+
+        $start = 0;
+        $end = 9;
 
         if(isset($_POST["vue"])){
             if($_POST["vue"]=="mensuelle"){
@@ -98,42 +81,13 @@ if ($user_profile->type === "doctorant") {
             $isSesmesterView = true;
         }
 
-        // récupération des données de la bd pour la timeline verticale
-        $timeline_data = display_timeline_vr($number_vertical_elements, $today_date); 
-        
-        // ici on vérifie si l'utilisateur a cliqué sur les boutons de navigation de la timeline horizontale
-        if(array_key_exists('arriere', $_POST)) {
-            $start -= 4;
-            $end = $start + 3;
-            if($start < 0){
-                $start = 0;
-                $end = 3;
-
-            }
-        }
-        else if(array_key_exists('avant', $_POST)) {
-            $start += 4;
-            $end = $start + 3;
-            if($isSesmesterView){
-                
-
-                if($start + $number_of_passed_semester >= 10){
-                    $start -= 4;
-                    $end = 9-$number_of_passed_semester;
-                }
-                else if($end + $number_of_passed_semester >= 10){
-                    $end = 9-$number_of_passed_semester;
-                }
-            }
-
-        }
-        else if(array_key_exists('debut', $_POST)) {
+        if(!$isSesmesterView){
             $start = 0;
-            $end = 3;
+            $end = 9*12;
         }
-        $SESSION->timeline_start = $start;
-        $SESSION->timeline_end = $end; 
 
+        // récupération des données de la bd pour la timeline verticale
+        $timeline_data = display_timeline_vr($number_vertical_elements, $today_date);
         
         //préparation et création de l'objet à envoyer dans mustache
         $vue = new stdClass();
@@ -165,7 +119,12 @@ if ($user_profile->type === "doctorant") {
             'vertical_timeline' => $params_timeline_vr,
             'horizontal_timeline' => $params_timeline_hr
         ];
+
+        echo $OUTPUT->header();
+
         echo $OUTPUT->render_from_template('local_timeline_std/main', $params_timeline_overview);
+
+        echo $OUTPUT->footer();
     }
     
 }
