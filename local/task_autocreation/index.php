@@ -40,7 +40,8 @@ echo $OUTPUT->header();
 if ($programform->is_cancelled()) {
 
 } else if ($fromform = $programform->get_data()) {
-  $content = simplexml_load_string($programform->get_file_content('programfile'));
+  $filecontent = file_get_contents("$CFG->dirroot/local/task_autocreation/static/programs/$fromform->program");
+  $content = simplexml_load_string($filecontent);
   if ($content == false){
     $params = [
       "msg" => "<strong> ERREUR </strong> Le contenu du fichier ne correspond pas à un document XML."
@@ -56,6 +57,7 @@ if ($programform->is_cancelled()) {
       echo $OUTPUT->render_from_template('local_task_autocreation/error',$params);
     }
     else{
+      $program->addusers($USER);
       $program->saveascourse();
     }
   }

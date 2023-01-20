@@ -6,11 +6,20 @@ class program_form extends moodleform {
     //Add elements to form
     public function definition() {
         global $CFG;
+
+        $dirfiles = scandir("$CFG->dirroot/local/task_autocreation/static/programs");
+        $ignorefiles = [".", ".."];
+        $filenameoptions = array();
+        foreach($dirfiles as $filename){
+            if (! in_array($filename,$ignorefiles)){
+                $filenameoptions[$filename] = $filename;
+            }
+        }
+
        
         $mform = $this->_form; // Don't forget the underscore! 
 
-        $mform->addElement('filepicker', 'programfile', get_string('file'), null,
-                   array('maxbytes' => 1000, 'accepted_types' => '*'));
+        $mform->addElement('select', 'program', get_string('message'), $filenameoptions);
         $mform->addElement('submit', 'submitbutton', get_string('savechanges'));
         
     }

@@ -13,6 +13,8 @@ class program{
     private $course;
     private $adjacencylist;
     private $initialtasks;
+    private $student;
+    private $supervisors;
 
     /**
      * Summary of __construct : student program as a set of tasks and steps
@@ -41,7 +43,7 @@ class program{
      * @return program
      */
     public static function fromxml(SimpleXMLElement $xml): program{
-        $name = $xml->getName();
+        $name = $xml['nameDoctorate'];
         $tasksasarray = array();
         $stepsasarray = array();
         foreach($xml->children() as $node){
@@ -80,7 +82,34 @@ class program{
             $this->tasks[$taskid]->saveasmodule($this->course, $this->steps, null);
             $this->createmodulerecursively($taskid);
         }
+
+        if (isset($this->student)){
+            $this->enrolstudent($this->course);
+        }
+        if (isset($this->supervisors)){
+            $this->enrolsupervisors($this->course);
+        }
     }
+
+    /**
+     * Summary of addusers : add a student and all its supervisors in the program
+     * @param object $student
+     * @return void
+     */
+    public function addusers(object $student) : void{
+        $this->student = $student;
+
+        $lastname = $this->student->lastname;
+        $firstname = $this->student->firstname;
+        $this->name = "$this->name de  $lastname $firstname";
+
+        global $DB;
+        $sql = "SELECT u.id, u.firstname, u.lastname 
+                FROM {local_select_supervisor}, {user} as u 
+                WHERE id_supervisor=u.id AND id_phd=$student->id";
+        $this->supervisors = $DB->get_records_sql($sql);
+    }
+
 
     /**
      * Summary of createadjacencylist 
@@ -112,4 +141,32 @@ class program{
             $this->createmodulerecursively($taskid);
         }
     }   
+
+    /**
+     * Summary of enrolstudent : enrol all students in the course
+     * @param object $course
+     * @return void
+     */
+    private function enrolstudent(object $course) : void{
+        global $DB;
+
+        $instance = $DB->get_record('enrol', ['courseid' => $course->id, 'enrol' => 'manual']);
+        $enrolplugin = enrol_get_plugin($instance->enrol);
+        $enrolplugin->enrol_user($instance, $this->student->id, 5);
+    }
+
+    /**
+     * Summary of enrolsupervisors : enrol all supervisors in the course
+     * @param object $course
+     * @return void
+     */
+    private function enrolsupervisors(object $course) : void{
+        global $DB;
+
+        $instance = $DB->get_record('enrol', ['courseid' => $course->id, 'enrol' => 'manual']);
+        $enrolplugin = enrol_get_plugin($instance->enrol);
+        foreach($this->supervisors as $supervisor){
+            $enrolplugin->enrol_user($instance, $supervisor->id, 3);
+        }
+    }
 }

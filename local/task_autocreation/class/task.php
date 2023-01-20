@@ -50,13 +50,15 @@ class task{
         $action = $node->action;
         $type = strval($action['type']);
         $actionobject = strval($action->actionObject);
-        $description = strval($node->description);
+        $description = strval($action->description);
+
+        $name = ucfirst($actionobject);
 
         $timeout = $node->timeout;
         $previoustaskid = isset($timeout['trigger']) ? strval($timeout['trigger']) : null;
         $timeamount = intval($timeout);
         $timescale = isset($timeout["timescale"]) ? strval($timeout["timescale"]) : "semester";
-        $instance = new self($id,$actionobject,$description,$type,self::computeduedate($timeamount,$timescale),$previoustaskid,$stepid);
+        $instance = new self($id,$name,$description,$type,self::computeduedate($timeamount,$timescale),$previoustaskid,$stepid);
 
         return $instance;
     }
@@ -136,6 +138,14 @@ class task{
     }
 
     /**
+     * Summary of getdescription
+     * @return string
+     */
+    public function getdescription() : string{
+        return $this->description;
+    }
+
+    /**
      * Summary of getmoduleinfo : init all info requires to add a new module row in moodle database
      * @param task $task
      * @return object
@@ -153,7 +163,7 @@ class task{
         }
         $datamodule->name = strval($this->getname());
         $datamodule->visible = 1;
-        $datamodule->introeditor = ['text' => $datamodule->name,'format' => 1];
+        $datamodule->introeditor = ['text' => $this->getdescription(),'format' => 1];
         $datamodule->alwaysshowdescription = 1;
         $datamodule->sendnotifications = 1;
         $datamodule->sendlatenotifications = 1;

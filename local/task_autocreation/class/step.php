@@ -21,7 +21,7 @@ class step{
      */
     public static function fromnode(SimpleXMLElement $node) : step{
         $id = strval($node['stepID']);
-        $name = strval($node);
+        $name = ucfirst(strval($node));
         return new self($id,$name);
     }
 
