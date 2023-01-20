@@ -177,7 +177,7 @@ class task{
         $datamodule->assignsubmission_file_enabled = 1;
         $datamodule->assignsubmission_file_maxfiles = 1;
         $datamodule->assignsubmission_file_maxsizebytes = 104857600;
-        $datamodule->activityformat = 1;
+        $datamodule->completion = 1;
 
         return $datamodule;
     }

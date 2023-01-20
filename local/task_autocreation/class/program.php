@@ -67,6 +67,7 @@ class program{
         $datacourse = new stdClass();
         $datacourse->shortname = $this->name;
         $datacourse->fullname = $this->name;
+        $datacourse->enablecompletion = 1;
         $category = $DB->get_record('course_categories',['name' => 'phd']); // get course id
         $datacourse->category = $category->id;
         $this->course = create_course($datacourse);
