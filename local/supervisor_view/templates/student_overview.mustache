@@ -24,15 +24,16 @@
     }
 }}
 
-<h4 class="mx-2 mb-5 ">{{std_firstname}} {{std_lastname}}</h4>
+<h4 class="mx-2 mb-5 ">Test plugin supervisor view</h4>
 <ul class="list-group">
-    {{#tasks}}
+
+    {{#task_object}}
 
         <li class="list-group-item p-3" style="background-color:{{color}}">
-            Semestre : {{semester}} <br>
             Etape : {{step_name}} <br>
-            Tâche : {{description}} à faire le {{duedate}}
+            Tâche effectué le : {{submission_date}} <br>
+            A faire le : {{duedate}}
         </li>
 
-    {{/tasks}}
+    {{/task_object}}
 </ul>

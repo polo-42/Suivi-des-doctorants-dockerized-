@@ -24,6 +24,7 @@
 global $CFG, $PAGE, $USER, $OUTPUT, $DB;
 require_once('../../config.php');
 require_once("./lib/functions.php");
+include("./lib/test_supervisor_view.php");
 require_once("$CFG->dirroot/user/profile/lib.php");
 $PAGE->set_url(new moodle_url('/local/supervisor_view/index.php'));
 $PAGE->set_context(\context_system::instance());
@@ -55,15 +56,18 @@ foreach ($students as $st) {
         }
         echo("<hr style='background-color: #0a4b84'>");
     }
-
-
-    $template_context = (object)[
-        'std_firstname' => $st->firstname,
-        'std_lastname' => $st->lastname,
-        'tasks' => $stdTimelineWithTasks
-    ];
-
-    //echo $OUTPUT->render_from_template('local_supervisor_view/student_overview', $template_context);
 }
+
+// Test de la vue superviseur
+$task_object = test_supervisor_view();
+$object_values = get_object_vars($task_object);
+
+$template_context = (object)[
+    "task_object" => $task_object
+];
+
+
+
+echo $OUTPUT->render_from_template('local_supervisor_view/student_overview', $template_context);
 
 echo $OUTPUT->footer();

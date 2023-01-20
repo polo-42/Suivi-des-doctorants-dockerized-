@@ -45,10 +45,12 @@ function get_timeline_std($std_id)
         $step_id_for_link = $DB->get_field("course_modules", "id", ["instance" => $step->id, "course" => $doctorate_step_table_id]);
         $task_object->link = "../../mod/assign/view.php?=" . $step_id_for_link;
         $task_object->color = null;
+
         $task_completion_sql = "SELECT completionstate, timemodified
                                 FROM {course_modules_completion} as cmp, {course_modules} as cm
                                 WHERE instance=$step->id AND cm.id=coursemoduleid AND userid=$std_id
                                 AND course=$doctorate_step_table_id";
+
         $task_completion = $DB->get_records_sql($task_completion_sql);
         if (empty($task_completion)) {
             $remaining_time = $step_duedate - time(); // On calcule le nombre de temps qu'il reste à l'étudiant pour effectuer la tâche.
@@ -167,6 +169,3 @@ function get_weight_semester($unformatted_date)
         return -1;
     }
 }
-
-
-
