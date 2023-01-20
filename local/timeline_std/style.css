@@ -154,7 +154,10 @@
     clear: both;
 }
 
-.btn-primary {
+.btn-primary  {
+    background-color: #d80669;
+}/*
+.button{
     background-color: #d80669;
 }
 
