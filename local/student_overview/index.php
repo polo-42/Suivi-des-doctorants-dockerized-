@@ -34,9 +34,9 @@ global $DB, $USER; // USER contains a lot of property for the user
 
 $userinfo = array_values($DB->get_records_sql('SELECT * FROM {user_info_data} WHERE userid='.$USER->id));
 
-if($userinfo[0]->data !== "superviseur"){
+/*if($userinfo[0]->data !== "superviseur"){
   die("Vous n'êtes pas autorisé à visiter cette page");
-}
+}*/
 
 $students = array_values($DB->get_records_sql('SELECT u.id,uid.data FROM {user} AS u,{user_info_data} AS uid WHERE u.id=uid.userid AND uid.data="'.$userinfo[1]->data.'"'));
 $useractivities = array();
