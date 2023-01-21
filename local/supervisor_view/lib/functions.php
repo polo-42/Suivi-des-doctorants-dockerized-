@@ -1,6 +1,5 @@
 <?php
 global $CFG;
-require_once("{$CFG->libdir}/completionlib.php");
 defined('MOODLE_INTERNAL') || die();
 
 
@@ -12,7 +11,7 @@ function get_supervisor_students($supervisor_id)
 {
     global $DB;
     $sql = "SELECT u.id, u.firstname, u.lastname 
-            FROM {local_select_supervisor}, {user} as u 
+            FROM {local_select_supervisor_bis}, {user} as u 
             WHERE id_phd=u.id AND id_supervisor=$supervisor_id";
     $students = $DB->get_records_sql($sql);
     return $students;
@@ -30,11 +29,12 @@ function get_supervisor_students($supervisor_id)
  */
 function get_timeline_std($std_id)
 {
+
     global $DB;
     $tasks = array();
-    $doctorate_step_table_id = 12;
+    $doctorant_study_program = enrol_get_all_users_courses($std_id);
     // On parcours toutes les étapes
-    $sql_steps = "SELECT id, name, intro, duedate FROM {assign} WHERE course=$doctorate_step_table_id";
+    $sql_steps = "SELECT id, name, intro, duedate FROM {assign} WHERE course=$doctorant_study_program";
     $steps = $DB->get_records_sql($sql_steps);
     foreach ($steps as $step) {
         $step_duedate = $step->duedate;
@@ -42,15 +42,13 @@ function get_timeline_std($std_id)
         $task_object->step_name = $step->name;
         $task_object->description = $step->intro;
         $task_object->duedate = userdate($step_duedate);
-        $step_id_for_link = $DB->get_field("course_modules", "id", ["instance" => $step->id, "course" => $doctorate_step_table_id]);
+        $step_id_for_link = $DB->get_field("course_modules", "id", ["instance" => $step->id, "course" => $doctorant_study_program]);
         $task_object->link = "../../mod/assign/view.php?=" . $step_id_for_link;
         $task_object->color = null;
-
         $task_completion_sql = "SELECT completionstate, timemodified
                                 FROM {course_modules_completion} as cmp, {course_modules} as cm
                                 WHERE instance=$step->id AND cm.id=coursemoduleid AND userid=$std_id
-                                AND course=$doctorate_step_table_id";
-
+                                AND course=$doctorant_study_program";
         $task_completion = $DB->get_records_sql($task_completion_sql);
         if (empty($task_completion)) {
             $remaining_time = $step_duedate - time(); // On calcule le nombre de temps qu'il reste à l'étudiant pour effectuer la tâche.
@@ -169,3 +167,7 @@ function get_weight_semester($unformatted_date)
         return -1;
     }
 }
+
+
+
+
