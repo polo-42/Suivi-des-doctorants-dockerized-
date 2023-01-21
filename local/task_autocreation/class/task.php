@@ -73,7 +73,8 @@ class task{
      */
     public function saveasmodule(object $course,array $steps,int $from,?self $previoustask) : void {
         $datamodule = $this->getmoduleinfo();
-        $datamodule->duedate = $this->gettimeout()+$from;
+        $datamodule->allowsubmissionsfromdate = $from;
+        $datamodule->duedate = $this->gettimeout()+$from-time(); // FIX : better managment of timeout
         $datamodule->gradingduedate = $datamodule->duedate;  
         $datamodule->course = $course->id;
         $datamodule->section = $steps[$this->getstep()]->getsection()->section;
@@ -171,7 +172,6 @@ class task{
         $datamodule->sendstudentnotifications = 1;
         $datamodule->submissiondrafts = 1;
         $datamodule->requiresubmissionstatement = 1;
-        $datamodule->allowsubmissionsfromdate = 1;
         $datamodule->grade = 0;
         $datamodule->completionsubmit = 1;
         $datamodule->cutoffdate = 0;
