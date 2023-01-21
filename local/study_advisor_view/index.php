@@ -1,0 +1,56 @@
+<?php
+
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * Version details.
+ *
+ * @package   local_supervisor_view
+ * @copyright 2022 amenitydev
+ * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+global $CFG, $PAGE, $USER, $OUTPUT, $DB;
+require_once('../../config.php');
+require_once("./lib/functions.php");
+require_once("$CFG->dirroot/user/profile/lib.php");
+$PAGE->set_url(new moodle_url('/local/study_advisor_view/index.php'));
+$PAGE->set_context(\context_system::instance());
+$PAGE->set_pagelayout('standard');
+$PAGE->set_title(get_string('title', 'local_study_advisor_view'));
+$PAGE->set_heading(get_string('heading', 'local_study_advisor_view'));
+
+echo $OUTPUT->header();
+
+if (profile_user_record($USER->id)->type !== "conseiller") {
+    die("Vous n'êtes pas autorisé à visiter cette page");
+}
+
+$faculty = "GSEM"; // SDS
+$students_from_faculty = array_values(get_student_from_faculty($faculty));
+foreach ($students_from_faculty as $std_fr_fac) {
+    // Affichage de la timeline de chaque étudiant suivis par le superviseur.
+    $stdTimelineWithTasks = array_values(get_timeline_std($std_fr_fac->id));
+    $template_context = (object)[
+        "taskObjectForEachSemester" => $stdTimelineWithTasks,
+        "std_firstname" => $std_fr_fac->firstname,
+        "std_lastname" => $std_fr_fac->lastname
+    ];
+    echo $OUTPUT->render_from_template('local_supervisor_view/student_overview', $template_context);
+
+}
+
+
+echo $OUTPUT->footer();
