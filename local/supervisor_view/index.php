@@ -58,16 +58,22 @@ foreach ($students as $st) {
     }
 }
 
+
+
+/**
 // Test de la vue superviseur
 $task_object = test_supervisor_view();
 $object_values = get_object_vars($task_object);
 
 $template_context = (object)[
-    "task_object" => $task_object
+"task_object" => $task_object
 ];
 
 
 
 echo $OUTPUT->render_from_template('local_supervisor_view/student_overview', $template_context);
+
+ */
+
 
 echo $OUTPUT->footer();
