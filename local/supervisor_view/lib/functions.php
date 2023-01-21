@@ -11,7 +11,7 @@ function get_supervisor_students($supervisor_id)
 {
     global $DB;
     $sql = "SELECT u.id, u.firstname, u.lastname 
-            FROM {local_select_supervisor_bis}, {user} as u 
+            FROM {local_select_supervisor}, {user} as u 
             WHERE id_phd=u.id AND id_supervisor=$supervisor_id";
     $students = $DB->get_records_sql($sql);
     return $students;
@@ -33,8 +33,9 @@ function get_timeline_std($std_id)
     global $DB;
     $tasks = array();
     $doctorant_study_program = enrol_get_all_users_courses($std_id);
+    var_dump($doctorant_study_program);
     // On parcours toutes les étapes
-    $sql_steps = "SELECT id, name, intro, duedate FROM {assign} WHERE course=$doctorant_study_program";
+    $sql_steps = "SELECT id, name, intro, duedate FROM {assign} WHERE course=$doctorant_study_program;
     $steps = $DB->get_records_sql($sql_steps);
     foreach ($steps as $step) {
         $step_duedate = $step->duedate;
