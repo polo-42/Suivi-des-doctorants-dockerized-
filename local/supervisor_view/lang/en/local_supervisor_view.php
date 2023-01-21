@@ -24,3 +24,6 @@
 
 $string['title'] = 'Avancement des doctorants';
 $string['heading'] = 'Mes étudiants';
+$string['onTime'] = 'A jour sur ces tâches';
+$string['notOnTime'] = 'Pas à jour sur ces tâches au(x) semestre(s):';
+$string['semester'] = 'Semestre';
