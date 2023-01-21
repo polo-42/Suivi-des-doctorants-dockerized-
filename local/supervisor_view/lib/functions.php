@@ -32,9 +32,10 @@ function get_timeline_std($std_id)
 
     global $DB;
     $tasks = array();
-    $doctorant_study_program = enrol_get_all_users_courses($std_id);
+    $doctorant_study_program = array_values(enrol_get_all_users_courses($std_id));
+    $program_id = $doctorant_study_program[0]->id;
     // On parcours toutes les étapes
-    $sql_steps = "SELECT id, name, intro, duedate FROM {assign} WHERE course=$doctorant_study_program";
+    $sql_steps = "SELECT id, name, intro, duedate FROM {assign} WHERE course=$program_id";
     $steps = $DB->get_records_sql($sql_steps);
     foreach ($steps as $step) {
         $step_duedate = $step->duedate;
@@ -42,13 +43,13 @@ function get_timeline_std($std_id)
         $task_object->step_name = $step->name;
         $task_object->description = $step->intro;
         $task_object->duedate = userdate($step_duedate);
-        $step_id_for_link = $DB->get_field("course_modules", "id", ["instance" => $step->id, "course" => $doctorant_study_program]);
+        $step_id_for_link = $DB->get_field("course_modules", "id", ["instance" => $step->id, "course" => $program_id]);
         $task_object->link = "../../mod/assign/view.php?=" . $step_id_for_link;
         $task_object->color = null;
         $task_completion_sql = "SELECT completionstate, timemodified
                                 FROM {course_modules_completion} as cmp, {course_modules} as cm
                                 WHERE instance=$step->id AND cm.id=coursemoduleid AND userid=$std_id
-                                AND course=$doctorant_study_program";
+                                AND course=$program_id";
         $task_completion = $DB->get_records_sql($task_completion_sql);
         if (empty($task_completion)) {
             $remaining_time = $step_duedate - time(); // On calcule le nombre de temps qu'il reste à l'étudiant pour effectuer la tâche.
