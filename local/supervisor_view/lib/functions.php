@@ -12,7 +12,7 @@ function get_supervisor_students($supervisor_id)
 {
     global $DB;
     $sql = "SELECT u.id, u.firstname, u.lastname 
-            FROM {local_select_supervisor_bis}, {user} as u 
+            FROM {local_select_supervisor}, {user} as u 
             WHERE id_phd=u.id AND id_supervisor=$supervisor_id";
     $students = $DB->get_records_sql($sql);
     return $students;

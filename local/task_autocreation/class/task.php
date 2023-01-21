@@ -68,12 +68,12 @@ class task{
      * Summary of saveasmodule
      * @param object $course
      * @param array $steps
-     * @param task|null $previoustask
+     * @param task|null $from
      * @return void
      */
-    public function saveasmodule(object $course,array $steps,?self $previoustask) : void {
+    public function saveasmodule(object $course,array $steps,int $from,?self $previoustask) : void {
         $datamodule = $this->getmoduleinfo();
-        $datamodule->duedate = $this->getduetime();
+        $datamodule->duedate = $this->gettimeout()+$from;
         $datamodule->gradingduedate = $datamodule->duedate;  
         $datamodule->course = $course->id;
         $datamodule->section = $steps[$this->getstep()]->getsection()->section;
@@ -82,6 +82,7 @@ class task{
         }
         $this->moduletask = create_module($datamodule);
     }
+    
 
     /**
      * Summary of getid : return string identifier of task
@@ -115,10 +116,10 @@ class task{
         return $this->stepid;
     }
     /**
-     * Summary of getduetime 
+     * Summary of gettimeout 
      * @return int duetime in format unix timestamp
      */
-    public function getduetime() : int{
+    public function gettimeout() : int{
         return $this->timeout;
     }
 
@@ -194,16 +195,16 @@ class task{
 
     /**
      * Summary of createrelativedate : create a relative availability from another module
-     * @param task $previoustask 
+     * @param task $from 
      * @return string
      */
-    private function createrelativedate(self $previoustask) : string{
+    private function createrelativedate(self $from) : string{
         $restriction = [(object)[
             "type" => "relativedate",
             "n" => 0,
             "d" => 0,
             "s" => 7,
-            "m" => $previoustask->getmodule()->coursemodule
+            "m" => $from->getmodule()->coursemodule
         ]];
         $restriction = \core_availability\tree::get_root_json($restriction); 
         return json_encode($restriction);

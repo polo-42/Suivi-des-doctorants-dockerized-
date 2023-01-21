@@ -57,7 +57,7 @@ if ($programform->is_cancelled()) {
       echo $OUTPUT->render_from_template('local_task_autocreation/error',$params);
     }
     else{
-      $program->addusers($USER);
+      $program->addusers($USER,$fromform->startingdate);
       $program->saveascourse();
     }
   }

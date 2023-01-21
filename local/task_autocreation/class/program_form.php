@@ -19,8 +19,9 @@ class program_form extends moodleform {
        
         $mform = $this->_form; // Don't forget the underscore! 
 
-        $mform->addElement('select', 'program', get_string('message'), $filenameoptions);
-        $mform->addElement('submit', 'submitbutton', get_string('savechanges'));
+        $mform->addElement('select', 'program', 'Votre programme d\'études', $filenameoptions);
+        $mform->addElement('date_selector', 'startingdate', 'Date de début');
+        $mform->addElement('submit', 'submitbutton', get_string('submit'));
         
     }
     //Custom validation should be added here

@@ -15,6 +15,7 @@ class program{
     private $initialtasks;
     private $student;
     private $supervisors;
+    private $startingdate;
 
     /**
      * Summary of __construct : student program as a set of tasks and steps
@@ -79,7 +80,7 @@ class program{
         }
 
         foreach($this->initialtasks as $taskid){
-            $this->tasks[$taskid]->saveasmodule($this->course, $this->steps, null);
+            $this->tasks[$taskid]->saveasmodule($this->course, $this->steps, $this->startingdate, null);
             $this->createmodulerecursively($taskid);
         }
 
@@ -96,12 +97,14 @@ class program{
      * @param object $student
      * @return void
      */
-    public function addusers(object $student) : void{
+    public function addusers(object $student,int $startingdate) : void{
         $this->student = $student;
 
         $lastname = $this->student->lastname;
         $firstname = $this->student->firstname;
         $this->name = "$this->name de  $lastname $firstname";
+
+        $this->startingdate = $startingdate;
 
         global $DB;
         $sql = "SELECT u.id, u.firstname, u.lastname 
@@ -137,7 +140,7 @@ class program{
      */
     private function createmodulerecursively(string $currenttaskid) : void{
         foreach($this->adjacencylist[$currenttaskid] as $taskid){
-            $this->tasks[$taskid]->saveasmodule($this->course, $this->steps, $this->tasks[$currenttaskid]);
+            $this->tasks[$taskid]->saveasmodule($this->course, $this->steps, $this->startingdate, $this->tasks[$currenttaskid]);
             $this->createmodulerecursively($taskid);
         }
     }   

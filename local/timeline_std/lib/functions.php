@@ -136,8 +136,8 @@ function display_timeline_vr($max_display_tache, $today) {
           foreach ($courses as $cr) {
             $number += 1;
 
-            $dd = new DateTime("@$dd");
-            $interval = date_diff($today, $dd);
+            $ddd = new DateTime("@$dd");
+            $interval = date_diff($today, $ddd);
 
             $tache_data = new stdClass();
             $tache_data->fullname = $cr->fullname;
@@ -145,7 +145,7 @@ function display_timeline_vr($max_display_tache, $today) {
 
             $dd_string = '';
 
-            $interval_semester = get_number_of_semesters($today, $dd);
+            $interval_semester = get_number_of_semesters($today, $ddd);
 
             //attribution d'un texte pour représenter le nombre de temps entre le rendu et la date actuelle.
             //les string du get_string() sont dans /lang.
