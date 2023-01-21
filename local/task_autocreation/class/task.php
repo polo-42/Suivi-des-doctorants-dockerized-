@@ -50,7 +50,8 @@ class task{
         $action = $node->action;
         $type = strval($action['type']);
         $actionobject = strval($action->actionObject);
-        $description = strval($action->description);
+
+        $description = strval($node->description);
 
         $name = ucfirst($actionobject);
 
@@ -72,14 +73,14 @@ class task{
      * @return void
      */
     public function saveasmodule(object $course,array $steps,int $from,?self $previoustask) : void {
+        $this->timeout += $from - time();
         $datamodule = $this->getmoduleinfo();
-        $datamodule->allowsubmissionsfromdate = $from;
-        $datamodule->duedate = $this->gettimeout()+$from-time(); // FIX : better managment of timeout
-        $datamodule->gradingduedate = $datamodule->duedate;  
+        $datamodule->duedate = $this->gettimeout(); // FIX : better managment of timeout
+        $datamodule->gradingduedate = $datamodule->duedate; 
         $datamodule->course = $course->id;
         $datamodule->section = $steps[$this->getstep()]->getsection()->section;
         if (! is_null($this->getprevioustaskid())){
-            $datamodule->availability = $this->createrelativedate($previoustask);
+            $datamodule->duedate = $this->createrelativedate($previoustask);
         }
         $this->moduletask = create_module($datamodule);
     }
@@ -154,24 +155,18 @@ class task{
      */
     private function getmoduleinfo() : object{
         $datamodule = new stdClass();
-        if ($this->gettype() === 'submit'){
-            $datamodule->modulename = 'assign';
-        }
-        elseif ($this->gettype() === 'attend'){
-            $datamodule->modulename = 'assign';
-        }
-        elseif ($this->gettype() === 'defend'){
-            $datamodule->modulename = 'assign';
-        }
         $datamodule->name = strval($this->getname());
         $datamodule->visible = 1;
         $datamodule->introeditor = ['text' => $this->getdescription(),'format' => 1];
         $datamodule->alwaysshowdescription = 1;
+        $datamodule->completion = 1;
+        $datamodule->modulename = 'assign';
+        $datamodule->allowsubmissionsfromdate = 1; 
         $datamodule->sendnotifications = 1;
         $datamodule->sendlatenotifications = 1;
         $datamodule->sendstudentnotifications = 1;
         $datamodule->submissiondrafts = 1;
-        $datamodule->requiresubmissionstatement = 1;
+        $datamodule->requiresubmissionstatement = 0;
         $datamodule->grade = 0;
         $datamodule->completionsubmit = 1;
         $datamodule->cutoffdate = 0;
@@ -185,29 +180,23 @@ class task{
         $datamodule->markingworkflow = 0;
         $datamodule->markingallocation = 0;
         $datamodule->preventsubmissionnotingroup = 0;
-        $datamodule->assignsubmission_file_enabled = 1;
-        $datamodule->assignsubmission_file_maxfiles = 1;
-        $datamodule->assignsubmission_file_maxsizebytes = 104857600;
-        $datamodule->completion = 1;
+        if ($this->gettype() === 'submit'){
+            $datamodule->assignsubmission_file_enabled = 1;
+            $datamodule->assignsubmission_file_maxfiles = 1;
+            $datamodule->assignsubmission_file_maxsizebytes = 104857600;
+        }
 
         return $datamodule;
     }
 
     /**
-     * Summary of createrelativedate : create a relative availability from another module
+     * Summary of createrelativedate : create a relative date from another module
      * @param task $from 
      * @return string
      */
-    private function createrelativedate(self $from) : string{
-        $restriction = [(object)[
-            "type" => "relativedate",
-            "n" => 0,
-            "d" => 0,
-            "s" => 7,
-            "m" => $from->getmodule()->coursemodule
-        ]];
-        $restriction = \core_availability\tree::get_root_json($restriction); 
-        return json_encode($restriction);
+    private function createrelativedate(self $from) : int{
+        $this->timeout = $from->gettimeout()+$this->gettimeout()-time();
+        return $this->gettimeout();
     }
 
     /**
