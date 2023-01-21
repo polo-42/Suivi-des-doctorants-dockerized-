@@ -44,6 +44,8 @@ foreach ($students as $st) {
     echo("<h3>$st->firstname $st->lastname</h3>");
     // Affichage de la timeline de chaque étudiant suivis par le superviseur.
     $stdTimelineWithTasks = array_values(get_timeline_std($st->id));
+    if(isUpToDate($stdTimelineWithTasks)) echo("<strong>A jour sur ces délais</strong> <br>");
+    else echo("<strong>Pas jour sur ces délais</strong> <br>");
     foreach ($stdTimelineWithTasks as $std_timeline_with_task) {
         foreach ($std_timeline_with_task as $stwt) {
             echo("<li class='list-group-item p-3' style='background-color: $stwt->color'>");

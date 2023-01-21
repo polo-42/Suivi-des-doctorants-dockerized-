@@ -169,6 +169,21 @@ function get_weight_semester($unformatted_date)
     }
 }
 
+/**
+ * @param array $step_with_tasks , les étapes avec les tâches
+ * @return bool, qui définit si le doctorant est à jour sur ces tâches
+ */
+function isUpToDate($step_with_tasks)
+{
+    foreach ($step_with_tasks as $stpWtasks) {
+        foreach ($stpWtasks as $stwt) {
+            if ($stwt->color == "#42f560") return true;
+            else return false;
+        }
+    }
+
+}
+
 
 
 
