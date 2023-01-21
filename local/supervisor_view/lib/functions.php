@@ -1,5 +1,6 @@
 <?php
 global $CFG;
+require_once("{$CFG->libdir}/completionlib.php");
 defined('MOODLE_INTERNAL') || die();
 
 
@@ -11,7 +12,7 @@ function get_supervisor_students($supervisor_id)
 {
     global $DB;
     $sql = "SELECT u.id, u.firstname, u.lastname 
-            FROM {local_select_supervisor_bis}, {user} as u 
+            FROM {local_select_supervisor}, {user} as u 
             WHERE id_phd=u.id AND id_supervisor=$supervisor_id";
     $students = $DB->get_records_sql($sql);
     return $students;
@@ -29,7 +30,6 @@ function get_supervisor_students($supervisor_id)
  */
 function get_timeline_std($std_id)
 {
-
     global $DB;
     $tasks = array();
     $doctorant_study_program = array_values(enrol_get_all_users_courses($std_id));
@@ -46,10 +46,12 @@ function get_timeline_std($std_id)
         $step_id_for_link = $DB->get_field("course_modules", "id", ["instance" => $step->id, "course" => $program_id]);
         $task_object->link = "../../mod/assign/view.php?=" . $step_id_for_link;
         $task_object->color = null;
+
         $task_completion_sql = "SELECT completionstate, timemodified
                                 FROM {course_modules_completion} as cmp, {course_modules} as cm
                                 WHERE instance=$step->id AND cm.id=coursemoduleid AND userid=$std_id
                                 AND course=$program_id";
+
         $task_completion = $DB->get_records_sql($task_completion_sql);
         if (empty($task_completion)) {
             $remaining_time = $step_duedate - time(); // On calcule le nombre de temps qu'il reste à l'étudiant pour effectuer la tâche.
@@ -72,11 +74,15 @@ function get_timeline_std($std_id)
         $admission_date = new DateTime("@$admission_date");
         $task_object->semester = get_number_of_semesters($admission_date, $step_duedate);
 
-        if (!array_key_exists($task_object->semester, $tasks)) $tasks[$task_object->semester] = array($task_object);
+        if (!array_key_exists($task_object->semester, $tasks)){
+            $task_object_class = new stdClass();
+            $task_object_class->all_values = array($task_object);
+            $tasks[$task_object->semester] = $task_object_class;
+        } 
         else {
-            $array_value = $tasks[$task_object->semester];
-            $array_value[] = $task_object;
-            $tasks[$task_object->semester] = $array_value;
+            $task_object_class = $tasks[$task_object->semester];
+            array_push($task_object_class->all_values, $task_object);
+            $tasks[$task_object->semester] = $task_object_class;
         }
     }
     ksort($tasks);
@@ -169,21 +175,18 @@ function get_weight_semester($unformatted_date)
     }
 }
 
-/**
- * @param array $step_with_tasks , les étapes avec les tâches
- * @return bool, qui définit si le doctorant est à jour sur ces tâches
- */
-function isUpToDate($step_with_tasks)
+function isUpToDate($semesterWithTaskObject)
 {
-    foreach ($step_with_tasks as $stpWtasks) {
-        foreach ($stpWtasks as $stwt) {
-            if ($stwt->color == "#42f560") return true;
-            else return false;
+    $semesters_notUpToDate = array();
+    foreach ($semesterWithTaskObject as $semester => $tskObj) {
+        $taskObjectValueWithAllValues = $tskObj->all_values;
+        foreach ($taskObjectValueWithAllValues as $tskWall_values) {
+            if ($tskWall_values->color == "#f54242") {
+                $semester_object = new stdClass();
+                $semester_object->nbr = $semester;
+                $semesters_notUpToDate[] = $semester_object;
+            }
         }
     }
-
+    return $semesters_notUpToDate;
 }
-
-
-
-
