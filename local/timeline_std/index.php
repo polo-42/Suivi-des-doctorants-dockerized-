@@ -44,7 +44,7 @@ if ($user_profile->type === "doctorant") {
     // date d'admission et date actuelle.
     $adm_date = new DateTime("@$user_profile->admdate");
     $today_date = date_create("now");
-    // modifier ça avec une date format dd/mm/yyyy, par exemple date_create("01/23/2025")
+    // modifier ça avec une date format mm/dd/yyyy, par exemple date_create("01/23/2025")
     // et voir la différence
 
     if($today_date < $adm_date){
@@ -56,13 +56,17 @@ if ($user_profile->type === "doctorant") {
         $number_of_passed_month = $raw_interval->m + ($raw_interval->y * 12);
         $isSesmesterView = true;
         $number_vertical_elements = 4;
+        
 
 
         //initialisation des paramtres de la timeline horizontale, par défaut on l'affiche à la vue semestrielle, de semestre 0 à semestre 3.
 
 
-        $start = 0;
-        $end = 9;
+        $start = $number_of_passed_semester;
+        $end = 9-$number_of_passed_semester;
+
+        $last_semester = add_semesters($adm_date,10);
+
 
         if(isset($_POST["vue"])){
             if($_POST["vue"]=="mensuelle"){
@@ -81,8 +85,10 @@ if ($user_profile->type === "doctorant") {
         }
 
         if(!$isSesmesterView){
-            $start = 0;
-            $end = 9*12;
+            $start = $number_of_passed_month;
+            $interval_number_of_months_until_last_semester = $unformatted_interval = date_diff($today_date, $last_semester);
+            $number_of_months_until_last_semester = $interval_number_of_months_until_last_semester ->m + ($interval_number_of_months_until_last_semester ->y * 12);
+            $end = $number_of_months_until_last_semester;
         }
 
         // récupération des données de la bd pour la timeline verticale
@@ -95,12 +101,12 @@ if ($user_profile->type === "doctorant") {
         $vue->semesterviewshort=get_string('semesterviewshort', 'local_timeline_std');
         $vue->isSemesterView=$isSesmesterView;
         if($isSesmesterView){
-            $hr_timeline_data = display_timeline_hr($start + $number_of_passed_semester, $end + $number_of_passed_semester, $adm_date, $isSesmesterView);
+            $hr_timeline_data = display_timeline_hr($start, $end + $number_of_passed_semester, $adm_date, $isSesmesterView);
             $vue->view=get_string('semesterview', 'local_timeline_std');
             $vue->name=get_string('semester', 'local_timeline_std');
         }
         else{
-            $hr_timeline_data = display_timeline_hr($start + $number_of_passed_month, $end + $number_of_passed_month, $adm_date, $isSesmesterView);
+            $hr_timeline_data = display_timeline_hr($start, $end + $number_of_passed_month, $adm_date, $isSesmesterView);
             $vue->view=get_string('monthview', 'local_timeline_std');
             $vue->name=get_string('month', 'local_timeline_std');
         }
@@ -109,7 +115,7 @@ if ($user_profile->type === "doctorant") {
             'etapes_vr' => $timeline_data,
         ];
         $params_timeline_hr = [
-            'number_of_elements' => range($start,$end),
+            'number_of_elements' => range(0,$end),
             'colonne' => $hr_timeline_data,
             'view_title' => $vue,
         ];

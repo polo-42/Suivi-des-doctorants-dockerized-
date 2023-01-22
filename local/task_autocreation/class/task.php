@@ -56,7 +56,7 @@ class task{
         $name = ucfirst($actionobject);
 
         $timeout = $node->timeout;
-        $previoustaskid = isset($timeout['triggeredBy']) ? strval($timeout['triggeredBy']) : null;
+        $previoustaskid = isset($timeout['trigger']) ? strval($timeout['trigger']) : null;
         $timeamount = intval($timeout);
         $timescale = isset($timeout["timescale"]) ? strval($timeout["timescale"]) : "semester";
         $instance = new self($id,$name,$description,$type,self::computeduedate($timeamount,$timescale),$previoustaskid,$stepid);
@@ -214,7 +214,7 @@ class task{
      * @param string $timescale part of (semester,year,month,day)
      * @return int unix timestamp due date
      */
-    public static function computeduedate(int $timeamount, string $timescale = "semester") : int{
+    private static function computeduedate(int $timeamount, string $timescale = "semester") : int{
         if ($timescale === "year"){
             return strtotime("+ $timeamount year");
         }
