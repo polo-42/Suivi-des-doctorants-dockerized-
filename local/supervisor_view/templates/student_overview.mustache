@@ -120,6 +120,10 @@
         border-left: 2px dashed #DD0860;
     }
 
+    .rotate {
+        rotate: 90deg;
+    }
+
 </style>
 
 <div class="container-fluid">
@@ -130,7 +134,10 @@
             <!--for each student-->
             {{#students_with_timeline}}
             {{#student_infos}}
-            <h5 id="{{id_timeline}}" class="open-drawer"><strong>{{lastname}}</strong> {{firstname}}</h5>
+            <h5 id="{{id_timeline}}" class="open-drawer">
+                <strong>{{lastname}}</strong> {{firstname}}
+                <img src="/local/supervisor_view/pix/caret-right-solid.svg" style="height: 15px;" id="drawer-arrow-{{id_timeline}}">
+            </h5>
             {{/student_infos}}
             
             <div class="std">
@@ -187,9 +194,11 @@
                     if (document.getElementById("drawer-{{id_timeline}}").className === "hide") {
                         document.getElementById("drawer-{{id_timeline}}").classList.remove("hide");
                         document.getElementById("drawer-close-{{id_timeline}}").classList.add("hide");
+                        document.getElementById("drawer-arrow-{{id_timeline}}").classList.add("rotate");
                     } else {
                         document.getElementById("drawer-{{id_timeline}}").classList.add("hide");
                         document.getElementById("drawer-close-{{id_timeline}}").classList.remove("hide");
+                        document.getElementById("drawer-arrow-{{id_timeline}}").classList.remove("rotate");
                     }
                 })
             </script>

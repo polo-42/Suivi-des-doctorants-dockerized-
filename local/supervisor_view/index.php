@@ -33,9 +33,9 @@ $PAGE->set_title(get_string('title', 'local_supervisor_view'));
 
 echo $OUTPUT->header();
 
-if (profile_user_record($USER->id)->type !== "superviseur") {
+/*if (profile_user_record($USER->id)->type !== "superviseur") {
     die("Vous n'êtes pas autorisé à visiter cette page");
-}
+}*/
 
 $students = get_supervisor_students($USER->id);
 
