@@ -133,7 +133,7 @@
             <!--for each student-->
             {{#students_with_timeline}}
             {{#student_infos}}
-            <h5 id="{{id_timeline}}" class="open-drawer">
+            <h5 id="{{id_timeline}}" class="open-drawer" style="cursor: pointer;">
                 <strong>{{lastname}}</strong> {{firstname}}
                 <img src="/local/supervisor_view/pix/caret-right-solid.svg" style="height: 15px;" id="drawer-arrow-{{id_timeline}}">
             </h5>
@@ -141,11 +141,11 @@
             
             <div class="std">
                 {{^isUpToDate}}
-                <h6 id="drawer-close-{{id_timeline}}" style="color:green;"><img src="/local/student_overview/pix/circle-check-solid.svg"
+                <h6 id="drawer-close-{{id_timeline}}" style="color:green;"><img src="/local/supervisor_view/pix/circle-check-solid.svg"
                                                 style="height: 20px">&nbsp; {{#str}}onTime, local_supervisor_view{{/str}}</h6>
                 {{/isUpToDate}}
                 {{#isUpToDate}}
-                <h6 id="drawer-close-{{id_timeline}}" style="color:red;"><img src="/local/student_overview/pix/circle-xmark-solid.svg"
+                <h6 id="drawer-close-{{id_timeline}}" style="color:red;"><img src="/local/supervisor_view/pix/circle-xmark-solid.svg"
                                                 style="height: 20px">&nbsp; {{#str}}notOnTime, local_supervisor_view{{/str}} {{#semestersNotUpToDate}} {{nbr}}{{/semestersNotUpToDate}}</h6>
                 {{/isUpToDate}}
                 
@@ -174,10 +174,10 @@
                             
                             <div class="bottom-card">
                                 {{^isCross}}
-                                <img src="/local/student_overview/pix/circle-check-solid.svg">&nbsp; {{#str}}onTime, local_supervisor_view{{/str}}
+                                <img src="/local/supervisor_view/pix/circle-check-solid.svg">&nbsp; {{#str}}onTime, local_supervisor_view{{/str}}
                                 {{/isCross}}
                                 {{#isCross}}
-                                <img src="/local/student_overview/pix/circle-xmark-solid.svg">&nbsp; {{step_name}}
+                                <img src="/local/supervisor_view/pix/circle-xmark-solid.svg">&nbsp; {{step_name}}
                                 {{/isCross}}
                             </div>
                             
