@@ -127,6 +127,7 @@ if ($user_profile->type === "doctorant") {
 
         echo $OUTPUT->header();
 
+        var_dump();
         echo $OUTPUT->render_from_template('local_timeline_std/main', $params_timeline_overview);
 
         echo $OUTPUT->footer();

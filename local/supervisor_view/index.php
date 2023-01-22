@@ -28,7 +28,6 @@ include("./lib/test_supervisor_view.php");
 require_once("$CFG->dirroot/user/profile/lib.php");
 $PAGE->set_url(new moodle_url('/local/supervisor_view/index.php'));
 $PAGE->set_context(\context_system::instance());
-$PAGE->set_pagelayout('standard');
 $PAGE->set_title(get_string('title', 'local_supervisor_view'));
 
 echo $OUTPUT->header();
@@ -47,7 +46,7 @@ foreach ($students as $st) {
     // timeline de chaque étudiant suivis par le superviseur.
     $timeline_std = get_timeline_std($st->id);
     $semestersNotUpToDate = isUpToDate($timeline_std);
-    $stdTimelineWithTasks = $timeline_std;
+    $stdTimelineWithTasks = array_values($timeline_std);
     
     foreach ($stdTimelineWithTasks as $std_timeline_with_task) {
         foreach ($std_timeline_with_task->all_values as $stwt) {
@@ -66,7 +65,7 @@ foreach ($students as $st) {
     $student_and_timeline = [
         'id_timeline' => "std" . strval($id_iter),
         'student_infos' => $st,
-        'timeline_infos' => $std_timeline_with_task,
+        'timeline_infos' => $stdTimelineWithTasks,
         'isUpToDate' => $notUpToDate,
         'semestersNotUpToDate' => $semestersNotUpToDate,
     ];
