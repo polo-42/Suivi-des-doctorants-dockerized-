@@ -256,3 +256,4 @@ echo $OUTPUT->single_button(new moodle_url('index.php', $params), get_string('th
 echo html_writer::table($table);
 
 echo $OUTPUT->footer();
+

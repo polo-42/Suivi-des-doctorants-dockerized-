@@ -12,16 +12,18 @@ class program_form extends moodleform {
         $filenameoptions = array();
         foreach($dirfiles as $filename){
             if (! in_array($filename,$ignorefiles)){
-                $filenameoptions[$filename] = $filename;
+                $filecontent = file_get_contents("$CFG->dirroot/local/task_autocreation/static/programs/$filename");
+                $programname = simplexml_load_string($filecontent)['nameDoctorate'];
+                $filenameoptions[$filename] = $programname;
             }
         }
 
        
         $mform = $this->_form; // Don't forget the underscore! 
 
-        $mform->addElement('select', 'program', 'Votre programme d\'études', $filenameoptions);
-        $mform->addElement('date_selector', 'startingdate', 'Date de début');
-        $mform->addElement('submit', 'submitbutton', get_string('submit'));
+        $mform->addElement('select', 'program', 'Choix de votre programme d\'études --> ', $filenameoptions);
+        // $mform->addElement('date_selector', 'startingdate', 'Date de début');
+        $mform->addElement('submit', 'submitbutton', 'Valider mon choix');
         
     }
     //Custom validation should be added here

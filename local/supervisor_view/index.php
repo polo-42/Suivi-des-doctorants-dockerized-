@@ -28,54 +28,56 @@ include("./lib/test_supervisor_view.php");
 require_once("$CFG->dirroot/user/profile/lib.php");
 $PAGE->set_url(new moodle_url('/local/supervisor_view/index.php'));
 $PAGE->set_context(\context_system::instance());
-$PAGE->set_pagelayout('standard');
 $PAGE->set_title(get_string('title', 'local_supervisor_view'));
-$PAGE->set_heading(get_string('heading', 'local_supervisor_view'));
 
 echo $OUTPUT->header();
 
-if (profile_user_record($USER->id)->type !== "superviseur") {
+/*if (profile_user_record($USER->id)->type !== "superviseur") {
     die("Vous n'êtes pas autorisé à visiter cette page");
-}
+}*/
 
 $students = get_supervisor_students($USER->id);
 
+$students_with_timeline = array();
+$id_iter = 0;
 foreach ($students as $st) {
-    echo("<h3>$st->firstname $st->lastname</h3>");
-    // Affichage de la timeline de chaque étudiant suivis par le superviseur.
-    $stdTimelineWithTasks = array_values(get_timeline_std($st->id));
-    if(isUpToDate($stdTimelineWithTasks)) echo("<strong>A jour sur ces délais</strong> <br>");
-    else echo("<strong>Pas jour sur ces délais</strong> <br>");
+    $id_iter += 1;
+    
+    // timeline de chaque étudiant suivis par le superviseur.
+    $timeline_std = get_timeline_std($st->id);
+    $semestersNotUpToDate = isUpToDate($timeline_std);
+    $stdTimelineWithTasks = array_values($timeline_std);
+    
     foreach ($stdTimelineWithTasks as $std_timeline_with_task) {
-        foreach ($std_timeline_with_task as $stwt) {
-            echo("<li class='list-group-item p-3' style='background-color: $stwt->color'>");
-            echo("Semestre : " . $stwt->semester . "<br>");
-            echo("Etape : " . $stwt->step_name . "<br>");
-            echo("Tâche : " . $stwt->description . "<br>");
-            echo("A faire le : " . $stwt->duedate . "<br>");
-            echo("Lien : " . $stwt->link . "<br>");
-            echo("</li>");
+        foreach ($std_timeline_with_task->all_values as $stwt) {
+            if($stwt->color=="#f54242"){ //rouge
+                $stwt->isCross = true;
+            }else if($stwt->color=="#42f560") //vert
+            {
+                $stwt->isCross = false;
+            }
+            else{
+                $stwt->isCross = true;
+            }
         }
-        echo("<hr style='background-color: #0a4b84'>");
     }
+    empty($semestersNotUpToDate)? $notUpToDate=false : $notUpToDate=true;
+    $student_and_timeline = [
+        'id_timeline' => "std" . strval($id_iter),
+        'student_infos' => $st,
+        'timeline_infos' => $stdTimelineWithTasks,
+        'isUpToDate' => $notUpToDate,
+        'semestersNotUpToDate' => $semestersNotUpToDate,
+    ];
+    array_push($students_with_timeline,$student_and_timeline);
+
 }
 
-
-
-/**
-// Test de la vue superviseur
-$task_object = test_supervisor_view();
-$object_values = get_object_vars($task_object);
-
-$template_context = (object)[
-"task_object" => $task_object
+$overview_params = [
+    'students_with_timeline' => $students_with_timeline,
+    'range' => range(1,10),
 ];
 
-
-
-echo $OUTPUT->render_from_template('local_supervisor_view/student_overview', $template_context);
-
- */
-
+echo $OUTPUT->render_from_template('local_supervisor_view/student_overview', $overview_params);
 
 echo $OUTPUT->footer();

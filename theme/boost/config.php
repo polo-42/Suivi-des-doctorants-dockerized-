@@ -67,10 +67,10 @@ $THEME->layouts = [
     ),
     // The site home page.
     'frontpage' => array(
-        'file' => 'drawers.php',
+        'file' => 'REDIRECTION.php',
         'regions' => array('side-pre'),
         'defaultregion' => 'side-pre',
-        'options' => array('nonavbar' => true),
+        'options' => array('nonavbar' => false),
     ),
     // Server administration scripts.
     'admin' => array(
