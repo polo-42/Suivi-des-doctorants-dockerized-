@@ -11,6 +11,7 @@ class task{
     private $previoustaskid;
     private $stepid;
     private $moduletask;
+    private $resource;
 
     /**
      * Summary of __construct
@@ -84,6 +85,10 @@ class task{
         }
         $this->moduletask = create_module($datamodule);
     }
+
+    public function addresource(resource $resource) : void{
+        $this->resource = $resource;
+    }
     
 
     /**
@@ -145,7 +150,12 @@ class task{
      * @return string
      */
     public function getdescription() : string{
-        return $this->description;
+        if (is_null($this->resource)){
+            return $this->description;
+        }
+        else{
+            return "$this->description <br> $this->resource";
+        }
     }
 
     /**

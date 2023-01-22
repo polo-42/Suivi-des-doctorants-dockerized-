@@ -161,4 +161,17 @@
         <description>Le Directeur de thèse (Comité de thèse) donne son avis au doctorant dans un délai d’un mois. En cas d’avis favorable, le Directeur de thèse en informe le Doyen et le Comité scientifique.</description>
         <timeout timescale="month">1</timeout>
     </task>
+    <resources>
+            <resource url="https://www.unige.ch/gsem/en/programs/phd/information-systems/">Règlements, directives et plan d'études du doctorat</resource>
+            <resource url="https://www.unige.ch/doctorat/fr/introduction/faire-une-these/">Informations sur les thèses de l'UNIGE</resource>
+            <resource url="https://competences.cuso.ch/seminaire-le-doctorat-et-les-competences-generiques" task="task14">Le site du CUSO</resource>
+            <resource url="https://pgc.unige.ch/main/teachings/details/2022-D400004" task="task11">Description du cours : Design Science for Research</resource>
+            <resource url="https://pgc.unige.ch/main/teachings/details/2022-D400004" task="task12">Description du cours : State of the art for article presentations</resource>
+            <resource url="https://www.unige.ch/sciences/chimie/files/9816/6783/4652/Formalite_complete_pour_la_soutenance_de_these.pdf" task="task9">Formalité de la soutenance publique</resource>
+            <resource url="https://www.unige.ch/sciences/files/2915/0756/3622/Modele_these.pdf" task="task6">Modèle de manuscrit de thèse</resource>
+            <resource url="https://www.unige.ch/sciences/files/2915/0756/3622/Modele_these.pdf" task="task7">Modèle de manuscrit de thèse</resource>
+            <resource url="https://www.unige.ch/sciences/files/2915/0756/3622/Modele_these.pdf" task="task8">Modèle de manuscrit de thèse</resource>
+            <resource url="https://www.unige.ch/sciences-societe/socio/files/3014/0533/6172/rapandoc.pdf" task="task2">Instructions pour le rapport d'avancement</resource>
+            <resource url="https://www.unige.ch/sciences-societe/socio/files/3014/0533/6172/rapandoc.pdf" task="task15">Instructions pour le rapport d'avancement</resource>
+    </resources>
 </doctorate>
