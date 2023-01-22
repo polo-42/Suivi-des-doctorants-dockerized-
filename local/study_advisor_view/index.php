@@ -28,29 +28,92 @@ require_once("./lib/functions.php");
 require_once("$CFG->dirroot/user/profile/lib.php");
 $PAGE->set_url(new moodle_url('/local/study_advisor_view/index.php'));
 $PAGE->set_context(\context_system::instance());
-$PAGE->set_pagelayout('standard');
 $PAGE->set_title(get_string('title', 'local_study_advisor_view'));
-$PAGE->set_heading(get_string('heading', 'local_study_advisor_view'));
 
 echo $OUTPUT->header();
 
-if (profile_user_record($USER->id)->type !== "conseiller") {
+if (profile_user_record($USER->id)->type !== "superviseur") {
     die("Vous n'êtes pas autorisé à visiter cette page");
 }
 
-$faculty = "GSEM"; // SDS
-$students_from_faculty = array_values(get_student_from_faculty($faculty));
-foreach ($students_from_faculty as $std_fr_fac) {
-    // Affichage de la timeline de chaque étudiant suivis par le superviseur.
-    $stdTimelineWithTasks = array_values(get_timeline_std($std_fr_fac->id));
-    $template_context = (object)[
-        "taskObjectForEachSemester" => $stdTimelineWithTasks,
-        "std_firstname" => $std_fr_fac->firstname,
-        "std_lastname" => $std_fr_fac->lastname
-    ];
-    echo $OUTPUT->render_from_template('local_supervisor_view/student_overview', $template_context);
+$students = get_supervisor_students($USER->id);
 
+$faculties = ["GSEM", "SDS"];
+$id_iter = 0;
+$id_fac = 0;
+$students_per_faculty = array();
+$faculties_objects = array();
+foreach ($faculties as $faculty){
+    /*
+    $students_from_faculty = array_values(get_student_from_faculty($faculty));
+    foreach ($students_from_faculty as $std_fr_fac) {
+        // Affichage de la timeline de chaque étudiant suivis par le superviseur.
+        $stdTimelineWithTasks = array_values(get_timeline_std($std_fr_fac->id));
+        $template_context = (object)[
+            "taskObjectForEachSemester" => $stdTimelineWithTasks,
+            "std_firstname" => $std_fr_fac->firstname,
+            "std_lastname" => $std_fr_fac->lastname
+        ];
+        
+
+    }*/
+
+    $id_fac += 1;
+    $faculty_objet = new stdClass();
+    $faculty_objet->name = $faculty;
+    $faculty_objet->id_fac = "fac" . strval($id_fac);
+    array_push($faculties_objects, $faculty_objet);
+    $students = array_values(get_student_from_faculty($faculty));
+    
+    $students_with_timeline = array();
+    
+    foreach ($students as $st) {
+        $id_iter += 1;
+        
+        // timeline de chaque étudiant suivis par le superviseur.
+        $timeline_std = get_timeline_std($st->id);
+        $semestersNotUpToDate = isUpToDate($timeline_std);
+        $stdTimelineWithTasks = array_values($timeline_std);
+        
+        foreach ($stdTimelineWithTasks as $std_timeline_with_task) {
+            foreach ($std_timeline_with_task->all_values as $stwt) {
+                if($stwt->color=="#f54242"){ //rouge
+                    $stwt->isCross = true;
+                }else if($stwt->color=="#42f560") //vert
+                {
+                    $stwt->isCross = false;
+                }
+                else{
+                    $stwt->isCross = true;
+                }
+            }
+        }
+        empty($semestersNotUpToDate)? $notUpToDate=false : $notUpToDate=true;
+        $student_and_timeline = [
+            'id_timeline' => "std" . strval($id_iter),
+            'student_infos' => $st,
+            'timeline_infos' => $stdTimelineWithTasks,
+            'isUpToDate' => $notUpToDate,
+            'semestersNotUpToDate' => $semestersNotUpToDate,
+        ];
+        array_push($students_with_timeline,$student_and_timeline);
+
+    }
+
+    $overview_params = [
+        'name_fac' => $faculty,
+        'id_fac' => "fac" . strval($id_fac),
+        'students_with_timeline' => $students_with_timeline,
+        'range' => range(1,10),
+    ];
+    array_push($students_per_faculty, $overview_params);
 }
 
+$students_per_faculty_params = [
+    'faculty' => $students_per_faculty,
+    'faculty_list' => $faculties_objects
+];
+
+echo $OUTPUT->render_from_template('local_study_advisor_view/student_overview', $students_per_faculty_params);
 
 echo $OUTPUT->footer();
