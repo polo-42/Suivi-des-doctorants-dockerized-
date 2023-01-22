@@ -104,7 +104,7 @@ function add_semesters($start_date_unformatted, $semesters){
     if($weight_semester==0){
         return date_create("second Sunday of February " . strval($start_currentyear + $year_added));
     } else if($weight_semester==1){
-        return date_create("second Sunday of September " . strval($start_currentyear + $year_added));
+        return date_create("first Sunday of September " . strval($start_currentyear + $year_added));
     } else{
         return false;
     }
@@ -165,9 +165,15 @@ function display_timeline_vr($max_display_tache, $today)
             $number += 1;
     
             $dd_string = '';
+<<<<<<< local/timeline_std/lib/functions.php
+    
+            $interval_semester = get_number_of_semesters($today, $dd);
+    
+=======
 
             $interval_semester = get_number_of_semesters($today, $dd);
 
+>>>>>>> local/timeline_std/lib/functions.php
             //attribution d'un texte pour représenter le nombre de temps entre le rendu et la date actuelle.
             //les string du get_string() sont dans /lang.
             if ($interval->invert == 1) {
