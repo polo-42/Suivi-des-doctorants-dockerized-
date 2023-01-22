@@ -19,7 +19,6 @@ function test_supervisor_view()
     $task_object->step_name = "";
     $task_object->submission_date = "";
     $task_object->color = "#42f560"; // l'étudiant est à jour
-    $task_object->isUpToDate = true;
 
     foreach ($task_remise_manuscrit as $trm) {
         $task_object->duedate = $trm->duedate;
@@ -29,17 +28,11 @@ function test_supervisor_view()
                                 WHERE cmp.id=1 AND cm.id=cmp.coursemoduleid AND userid=$std_id";
         $task_completion = $DB->get_records_sql($task_completion_sql);
         foreach ($task_completion as $tsk_cmp) {
-            if ($tsk_cmp->completionstate == 0){
-                $task_object->color = '#f54242'; // L'étudiant n'est pas à jour.
-                $task_object->isUpToDate = false;
-            }
+            if ($tsk_cmp->completionstate == 0) $task_object->color = '#f54242'; // L'étudiant n'est pas à jour.
             else {
                 $submission_date = $tsk_cmp->timemodified;
                 $task_object->submission_date = userdate($submission_date);
-                if ($submission_date > $task_object->duedate) {
-                    $task_object->color = '#f54242'; // Il a effectué la tâche tardivement.
-                    $task_object->isUpToDate = false;
-                }
+                if ($submission_date > $task_object->duedate) $task_object->color = '#f54242'; // Il a effectué la tâche tardivement.
             }
         }
     }
