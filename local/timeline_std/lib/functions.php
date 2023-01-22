@@ -118,7 +118,7 @@ function get_timeline_std()
 
 
     $step_tasks = array();
-    $doctorate_step_table_id = 10;
+    $doctorate_step_table_id = 8;
     $steps = $DB->get_records_sql("SELECT id, name, duedate, intro FROM {assign} WHERE course=$doctorate_step_table_id");
     foreach($steps as $step) {
 
@@ -151,25 +151,12 @@ function display_timeline_vr($max_display_tache, $today)
     $timeline_activities = get_timeline_std();
     $timeline_data = array();
     $number = 0;
-<<<<<<< local/timeline_std/lib/functions.php
-
-    foreach($timeline_activities as $dd=>$act) {
-        foreach($act as $at) {
-          $courses = $DB->get_records_sql("SELECT * FROM {course} WHERE id = $at->course");
-          foreach ($courses as $cr) {
-            $number += 1;
-
-            $ddd = new DateTime("@$dd");
-            $interval = date_diff($today, $ddd);
-
-=======
     foreach($timeline_activities as $dd=> $taches) {
         foreach($taches as $tache){
->>>>>>> local/timeline_std/lib/functions.php
             $tache_data = new stdClass();
             $tache_data->fullname = $tache->name;
             $tache_data->description = $tache->intro;
-            $step_id = $DB->get_field("course_modules", "id", ["instance"=>$tache->id, "course"=>10]);
+            $step_id = $DB->get_field("course_modules", "id", ["instance"=>$tache->id, "course"=>8]);
             $tache_data->link = "../../mod/assign/view.php?=". strval($step_id);
     
             $due_date_step = $tache->duedate;
@@ -178,15 +165,9 @@ function display_timeline_vr($max_display_tache, $today)
             $number += 1;
     
             $dd_string = '';
-<<<<<<< local/timeline_std/lib/functions.php
 
-            $interval_semester = get_number_of_semesters($today, $ddd);
-
-=======
-    
             $interval_semester = get_number_of_semesters($today, $dd);
-    
->>>>>>> local/timeline_std/lib/functions.php
+
             //attribution d'un texte pour représenter le nombre de temps entre le rendu et la date actuelle.
             //les string du get_string() sont dans /lang.
             if ($interval->invert == 1) {
@@ -303,7 +284,7 @@ function display_timeline_hr($start, $end, $adm_date, $isSemester)
                 $number3 += 1;
                 $tache_data = new stdClass();
                 $tache_data->fullname = $at->name;
-                $step_id = $DB->get_field("course_modules", "id", ["instance"=>$at->id, "course"=>10]);
+                $step_id = $DB->get_field("course_modules", "id", ["instance"=>$at->id, "course"=>8]);
                 $tache_data->link = "../../mod/assign/view.php?id=". strval($step_id);
                 $tache_data->description = $at->intro;
                 $tache_data->due_date = $interval;
