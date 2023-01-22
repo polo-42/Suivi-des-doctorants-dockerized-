@@ -17,9 +17,15 @@
 /**
  * Version details.
  *
- * @package   local_study_advisor_view
+ * @package   local_student_overview
+ * @copyright 2022 amenitydev
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 $string['title'] = 'Avancement des doctorants';
 $string['heading'] = 'Mes étudiants';
+$string['onTime'] = 'A jour sur ces tâches';
+$string['notOnTime'] = 'Pas à jour sur ces tâches au(x) semestre(s):';
+$string['semester'] = 'Semestre';
+$string['facChoice'] = 'Choix de la faculté';
+$string['allChoices'] = 'Tous';

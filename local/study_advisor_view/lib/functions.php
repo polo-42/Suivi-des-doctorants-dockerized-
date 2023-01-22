@@ -11,7 +11,7 @@ function get_supervisor_students($supervisor_id)
 {
     global $DB;
     $sql = "SELECT u.id, u.firstname, u.lastname 
-            FROM {local_select_supervisor_bis}, {user} as u 
+            FROM {local_select_supervisor}, {user} as u 
             WHERE id_phd=u.id AND id_supervisor=$supervisor_id";
     $students = $DB->get_records_sql($sql);
     return $students;
@@ -36,8 +36,8 @@ function get_timeline_std($std_id)
     $doctorate_step_table_id = 0;
     $doctorant_study_programs = array_values(enrol_get_all_users_courses($std_id));
     foreach ($doctorant_study_programs as $doctorant_study_program) {
-        if ($doctorant_study_program->id == 12) {
-            $doctorate_step_table_id = 12;
+        if ($doctorant_study_program->id == 10) {
+            $doctorate_step_table_id = 10;
         }
     }
 
@@ -216,6 +216,20 @@ function get_student_from_faculty($faculty_name)
 
 }
 
-
+function isUpToDate($semesterWithTaskObject)
+{
+    $semesters_notUpToDate = array();
+    foreach ($semesterWithTaskObject as $semester => $tskObj) {
+        $taskObjectValueWithAllValues = $tskObj->all_values;
+        foreach ($taskObjectValueWithAllValues as $tskWall_values) {
+            if ($tskWall_values->color == "#f54242") {
+                $semester_object = new stdClass();
+                $semester_object->nbr = $semester;
+                $semesters_notUpToDate[] = $semester_object;
+            }
+        }
+    }
+    return $semesters_notUpToDate;
+}
 
 
