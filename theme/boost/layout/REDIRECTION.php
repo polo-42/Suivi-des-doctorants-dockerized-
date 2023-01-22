@@ -1,3 +1,9 @@
 <?php
 global $CFG;
-redirect("$CFG->wwwroot/local/timeline_std");
+
+if(isloggedin()){
+    redirect("$CFG->wwwroot/local/timeline_std");
+}
+else {
+    redirect("$CFG->wwwroot/login");
+}
