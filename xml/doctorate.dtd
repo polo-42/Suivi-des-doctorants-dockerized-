@@ -5,7 +5,7 @@
 <!ELEMENT step (#PCDATA)>
 <!ATTLIST step stepID ID #REQUIRED>
 
-<!ELEMENT task (action, description, timeout)>
+<!ELEMENT task (action,timeout)>
 <!ATTLIST task taskID ID #REQUIRED>
 <!ATTLIST task actor (student|supervisor|scientific_committee|jury) #REQUIRED>
 <!ATTLIST task validator (student|supervisor|scientific_committee|jury) #IMPLIED>
@@ -19,5 +19,5 @@
 <!ELEMENT description (#PCDATA)>
 
 <!ELEMENT timeout (#PCDATA)>
-<!ATTLIST timeout triggeredBy IDREF #IMPLIED>
+<!ATTLIST timeout trigger IDREF #IMPLIED>
 <!ATTLIST timeout timescale (day|week|month|semester|year) "semester">
