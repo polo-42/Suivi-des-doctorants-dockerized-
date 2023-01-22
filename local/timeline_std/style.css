@@ -51,14 +51,6 @@
     width: 140px !important;
 }
 
-/*
-.card {
-    border: none;
-    margin-bottom: 24px;
-    -webkit-box-shadow: 0 0 13px 0 rgba(236,236,241,.44);
-    box-shadow: 0 0 13px 0 rgba(236,236,241,.44);
-}*/
-
 .mt-70 {
     margin-top: 70px;
 }
@@ -79,11 +71,6 @@
     border-radius: 25px;
     margin-bottom: 20px;
 }
-
-/*.card-body {
-    flex: 1 1 auto;
-    padding: 1.25rem;
-}*/
 
 .vertical-timeline {
     width: 100%;
@@ -156,25 +143,4 @@
 
 .btn-primary  {
     background-color: #d80669;
-}/*
-.button{
-    background-color: #d80669;
-}
-
-.button {
-    background-color: #d80669;
-    color: white;
-}
-
-.editmode-switch-form {
-    margin-bottom: 0;
-}
-
-
-.container-fluid {
-    padding: 0;
-}
-
-#page.drawers .main-inner {
-    margin-bottom: 10px;!important
 }

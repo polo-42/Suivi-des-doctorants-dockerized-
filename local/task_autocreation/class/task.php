@@ -1,7 +1,6 @@
 <?php
-require_once("$CFG->dirroot/availability/classes/tree.php");
-require_once("$CFG->dirroot/availability/condition/relativedate/classes/condition.php");
-
+require_once('./class/step.php');
+require_once('./class/resource.php');
 class task{
     private $id;
     private $name;
@@ -11,6 +10,7 @@ class task{
     private $previoustaskid;
     private $stepid;
     private $moduletask;
+    private $resource;
 
     /**
      * Summary of __construct
@@ -56,7 +56,7 @@ class task{
         $name = ucfirst($actionobject);
 
         $timeout = $node->timeout;
-        $previoustaskid = isset($timeout['trigger']) ? strval($timeout['trigger']) : null;
+        $previoustaskid = isset($timeout['triggeredBy']) ? strval($timeout['triggeredBy']) : null;
         $timeamount = intval($timeout);
         $timescale = isset($timeout["timescale"]) ? strval($timeout["timescale"]) : "semester";
         $instance = new self($id,$name,$description,$type,self::computeduedate($timeamount,$timescale),$previoustaskid,$stepid);
@@ -83,6 +83,10 @@ class task{
             $datamodule->duedate = $this->createrelativedate($previoustask);
         }
         $this->moduletask = create_module($datamodule);
+    }
+
+    public function addresource(resource $resource) : void{
+        $this->resource = $resource;
     }
     
 
@@ -145,7 +149,12 @@ class task{
      * @return string
      */
     public function getdescription() : string{
-        return $this->description;
+        if (is_null($this->resource)){
+            return $this->description;
+        }
+        else{
+            return "$this->description <br> $this->resource";
+        }
     }
 
     /**
@@ -205,7 +214,7 @@ class task{
      * @param string $timescale part of (semester,year,month,day)
      * @return int unix timestamp due date
      */
-    private static function computeduedate(int $timeamount, string $timescale = "semester") : int{
+    public static function computeduedate(int $timeamount, string $timescale = "semester") : int{
         if ($timescale === "year"){
             return strtotime("+ $timeamount year");
         }

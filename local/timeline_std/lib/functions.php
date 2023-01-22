@@ -104,7 +104,7 @@ function add_semesters($start_date_unformatted, $semesters){
     if($weight_semester==0){
         return date_create("second Sunday of February " . strval($start_currentyear + $year_added));
     } else if($weight_semester==1){
-        return date_create("second Sunday of September " . strval($start_currentyear + $year_added));
+        return date_create("first Sunday of September " . strval($start_currentyear + $year_added));
     } else{
         return false;
     }
@@ -114,12 +114,11 @@ function add_semesters($start_date_unformatted, $semesters){
 function get_timeline_std()
 {
     global $DB, $USER;
-    $user_courses = enrol_get_all_users_courses($USER->id);
-
-
+    $user_courses = array_values(enrol_get_all_users_courses($USER->id));
     $step_tasks = array();
-    $doctorate_step_table_id = 10;
-    $steps = $DB->get_records_sql("SELECT id, name, duedate, intro FROM {assign} WHERE course=$doctorate_step_table_id");
+    $doctorate_step_table_id = $user_courses[0]->id;
+    $request = "SELECT id, name, duedate, intro FROM {assign} WHERE course=$doctorate_step_table_id";
+    $steps = $DB->get_records_sql($request);
     foreach($steps as $step) {
 
         $step_duedate = $step->duedate;
@@ -129,6 +128,7 @@ function get_timeline_std()
             $step_tasks[$step_duedate] = array($step);
         }
     }
+    var_dump(count($step_tasks));
     ksort($step_tasks);
     return $step_tasks;
 
@@ -156,7 +156,7 @@ function display_timeline_vr($max_display_tache, $today)
             $tache_data = new stdClass();
             $tache_data->fullname = $tache->name;
             $tache_data->description = $tache->intro;
-            $step_id = $DB->get_field("course_modules", "id", ["instance"=>$tache->id, "course"=>10]);
+            $step_id = $DB->get_field("course_modules", "id", ["instance"=>$tache->id, "course"=>8]);
             $tache_data->link = "../../mod/assign/view.php?=". strval($step_id);
     
             $due_date_step = $tache->duedate;
@@ -165,9 +165,9 @@ function display_timeline_vr($max_display_tache, $today)
             $number += 1;
     
             $dd_string = '';
-    
+
             $interval_semester = get_number_of_semesters($today, $dd);
-    
+
             //attribution d'un texte pour représenter le nombre de temps entre le rendu et la date actuelle.
             //les string du get_string() sont dans /lang.
             if ($interval->invert == 1) {
@@ -284,7 +284,7 @@ function display_timeline_hr($start, $end, $adm_date, $isSemester)
                 $number3 += 1;
                 $tache_data = new stdClass();
                 $tache_data->fullname = $at->name;
-                $step_id = $DB->get_field("course_modules", "id", ["instance"=>$at->id, "course"=>10]);
+                $step_id = $DB->get_field("course_modules", "id", ["instance"=>$at->id, "course"=>44]);
                 $tache_data->link = "../../mod/assign/view.php?id=". strval($step_id);
                 $tache_data->description = $at->intro;
                 $tache_data->due_date = $interval;

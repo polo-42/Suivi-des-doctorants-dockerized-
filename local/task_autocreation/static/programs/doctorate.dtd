@@ -1,0 +1,23 @@
+<!ELEMENT doctorate (step*,task+)>
+<!ATTLIST doctorate doctorateID ID #REQUIRED>
+<!ATTLIST doctorate nameDoctorate CDATA #REQUIRED>
+
+<!ELEMENT step (#PCDATA)>
+<!ATTLIST step stepID ID #REQUIRED>
+
+<!ELEMENT task (action, description, timeout)>
+<!ATTLIST task taskID ID #REQUIRED>
+<!ATTLIST task actor (student|supervisor|scientific_committee|jury) #REQUIRED>
+<!ATTLIST task validator (student|supervisor|scientific_committee|jury) #IMPLIED>
+<!ATTLIST task step IDREF #REQUIRED>
+
+<!ELEMENT action (actionObject)>
+<!ATTLIST action type (submit|attend|defend) #REQUIRED>
+<!ATTLIST action resources CDATA #IMPLIED>
+<!ELEMENT actionObject (#PCDATA)>
+
+<!ELEMENT description (#PCDATA)>
+
+<!ELEMENT timeout (#PCDATA)>
+<!ATTLIST timeout triggeredBy IDREF #IMPLIED>
+<!ATTLIST timeout timescale (day|week|month|semester|year) "semester">
