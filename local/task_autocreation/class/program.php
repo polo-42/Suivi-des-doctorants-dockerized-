@@ -1,8 +1,8 @@
 <?php
-require_once('./class/step.php');
-require_once('./class/task.php');
-require_once("$CFG->dirroot/course/lib.php");
-require_once("$CFG->dirroot/course/modlib.php");
+require_once('step.php');
+require_once('task.php');
+require_once("course/lib.php");
+require_once("course/modlib.php");
 require_once(dirname(__FILE__).'/../../../config.php');
 
 class program{
