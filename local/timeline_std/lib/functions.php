@@ -256,7 +256,10 @@ function display_timeline_vr($max_display_tache, $today)
 
 function display_timeline_hr($start, $end, $adm_date, $isSemester)
 {
-    global $DB;
+    global $DB, $USER;
+
+    $user_courses = array_values(enrol_get_all_users_courses($USER->id));
+    $doctorate_step_table_id = $user_courses[0]->id;
 
     $timeline_activities = get_timeline_std();
     $timeline_data = array();
@@ -284,7 +287,7 @@ function display_timeline_hr($start, $end, $adm_date, $isSemester)
                 $number3 += 1;
                 $tache_data = new stdClass();
                 $tache_data->fullname = $at->name;
-                $step_id = $DB->get_field("course_modules", "id", ["instance"=>$at->id, "course"=>44]);
+                $step_id = $DB->get_field("course_modules", "id", ["instance"=>$at->id, "course"=>$doctorate_step_table_id]);
                 $tache_data->link = "../../mod/assign/view.php?id=". strval($step_id);
                 $tache_data->description = $at->intro;
                 $tache_data->due_date = $interval;

@@ -37,14 +37,20 @@ function get_timeline_std($std_id)
     // On parcours toutes les étapes
     $sql_steps = "SELECT id, name, intro, duedate FROM {assign} WHERE course=$program_id";
     $steps = $DB->get_records_sql($sql_steps);
+
     foreach ($steps as $step) {
+
         $step_duedate = $step->duedate;
         $task_object = new stdClass();
-        $task_object->step_name = $step->name;
+
+        $sectionid = $DB->get_field("course_modules", "section", ["instance" => $step->id, "course" => $program_id]);
+        $sectionname = $DB->get_field("course_sections", "name", ["id" => $sectionid, "course" => $program_id]);
+        $task_object->step_name = $sectionname;
+        
         $task_object->description = $step->intro;
         $task_object->duedate = userdate($step_duedate);
-        $step_id_for_link = $DB->get_field("course_modules", "id", ["instance" => $step->id, "course" => $program_id]);
-        $task_object->link = "../../mod/assign/view.php?=" . $step_id_for_link;
+        $step_id_for_link = $DB->get_field("course_sections", "section", ["id" => $sectionid, "course" => $program_id]);
+        $task_object->link = "../../course/view.php?id=$program_id#section-$step_id_for_link";
         $task_object->color = null;
 
         $task_completion_sql = "SELECT completionstate, timemodified
@@ -57,12 +63,14 @@ function get_timeline_std($std_id)
             $remaining_time = $step_duedate - time(); // On calcule le nombre de temps qu'il reste à l'étudiant pour effectuer la tâche.
             if ($remaining_time <= 0) $task_object->color = '#f54242'; // L'étudiant n'est pas à jour sur l'achèvement de la tâche.
             else $task_object->color = '#42f560'; // L'étudiant est à jour sur l'achèvement de la tâche. Il lui reste encore du temps
+            
         } else {
             // On vérifie l'état de complétude de la tâche
             foreach ($task_completion as $task_comp) {
                 if ($task_comp->completionstate == 0) $task_object->color = '#f54242';
                 else {
                     $submission_date = $task_comp->timemodified;
+                    // FIX : trouver un autre symbole pour les travaux rendus mais en retard
                     if ($submission_date > $step_duedate) $task_object->color = '#f54242'; // l'étudiant a effectué la tâche tardivement
                     else $task_object->color = '#42f560'; // il reste du temps à l'étudiant pour effectuer la tâche
                 }
@@ -73,7 +81,6 @@ function get_timeline_std($std_id)
         $admission_date = profile_user_record($std_id)->admdate;
         $admission_date = new DateTime("@$admission_date");
         $task_object->semester = get_number_of_semesters($admission_date, $step_duedate);
-
         if (!array_key_exists($task_object->semester, $tasks)){
             $task_object_class = new stdClass();
             $task_object_class->all_values = array($task_object);
@@ -83,6 +90,13 @@ function get_timeline_std($std_id)
             $task_object_class = $tasks[$task_object->semester];
             array_push($task_object_class->all_values, $task_object);
             $tasks[$task_object->semester] = $task_object_class;
+        }
+    }
+    for($i = 1;$i <= 10;$i++){
+        if (! array_key_exists($i,$tasks)){
+            $task_object_class = new stdClass();
+            $task_object_class->all_values = array();
+            $tasks[$i] = $task_object_class;
         }
     }
     ksort($tasks);
@@ -178,15 +192,18 @@ function get_weight_semester($unformatted_date)
 function isUpToDate($semesterWithTaskObject)
 {
     $semesters_notUpToDate = array();
+    $semesters_notUpToDateAsObject = array();
     foreach ($semesterWithTaskObject as $semester => $tskObj) {
         $taskObjectValueWithAllValues = $tskObj->all_values;
         foreach ($taskObjectValueWithAllValues as $tskWall_values) {
-            if ($tskWall_values->color == "#f54242") {
-                $semester_object = new stdClass();
-                $semester_object->nbr = $semester;
-                $semesters_notUpToDate[] = $semester_object;
+            if ($tskWall_values->color == "#f54242" && !in_array($semester, $semesters_notUpToDate)) {
+                $semesters_notUpToDate[] = $semester;
+                $semesterAsObject = new stdClass();
+                $semesterAsObject->nbr = $semester;
+                $semesters_notUpToDateAsObject[] = $semesterAsObject;
             }
         }
     }
-    return $semesters_notUpToDate;
+        
+    return $semesters_notUpToDateAsObject;
 }

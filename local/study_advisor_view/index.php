@@ -32,11 +32,9 @@ $PAGE->set_title(get_string('title', 'local_study_advisor_view'));
 
 echo $OUTPUT->header();
 
-if (profile_user_record($USER->id)->type !== "superviseur") {
+if (profile_user_record($USER->id)->type !== "conseiller") {
     die("Vous n'êtes pas autorisé à visiter cette page");
 }
-
-$students = get_supervisor_students($USER->id);
 
 $faculties = ["GSEM", "SDS"];
 $id_iter = 0;
@@ -64,7 +62,6 @@ foreach ($faculties as $faculty){
     $faculty_objet->id_fac = "fac" . strval($id_fac);
     array_push($faculties_objects, $faculty_objet);
     $students = array_values(get_student_from_faculty($faculty));
-    
     $students_with_timeline = array();
     
     foreach ($students as $st) {
@@ -88,17 +85,34 @@ foreach ($faculties as $faculty){
                 }
             }
         }
+        $timelineinfos = array();
+        foreach ($stdTimelineWithTasks as $std){
+            if (empty($std->all_values)){
+                $step = new stdClass();
+                $step->isCross = false;
+                $step->step_name = "Pas de tâches dans ce semestre";
+                array_push($timelineinfos, $step);
+            }
+            else{
+                array_push($timelineinfos, $std->all_values[0]);
+            }
+        }
+        unset($timelineinfos[10]);
         empty($semestersNotUpToDate)? $notUpToDate=false : $notUpToDate=true;
         $student_and_timeline = [
             'id_timeline' => "std" . strval($id_iter),
             'student_infos' => $st,
-            'timeline_infos' => $stdTimelineWithTasks,
+            'timeline_infos' => $timelineinfos,
             'isUpToDate' => $notUpToDate,
             'semestersNotUpToDate' => $semestersNotUpToDate,
         ];
         array_push($students_with_timeline,$student_and_timeline);
 
     }
+
+    
+
+    unset($timelineinfos[10]);
 
     $overview_params = [
         'name_fac' => $faculty,

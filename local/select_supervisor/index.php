@@ -32,6 +32,9 @@ if (profile_user_record($USER->id)->type == "doctorant") {
         }
     }
 }
+else{
+    die('Vous n\'êtes pas autorisé à accéder à cette page');
+}
 
 
 echo $OUTPUT->footer();

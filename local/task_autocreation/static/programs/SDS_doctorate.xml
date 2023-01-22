@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE doctorate SYSTEM "doctorate.dtd">
-<<<<<<< HEAD
 <doctorate doctorateID="PhD_SDS_SISS" nameDoctorate="Programme doctoral en Systèmes d'information - SDS">
-=======
-<doctorate doctorateID="PhD_SDS_SISS" nameDoctorate="Programme doctorale SI en Science de la société">
->>>>>>> 5ad54f3a6c93e88a1a3ec388c35bbc46eecf7042
     <step stepID="step1">préparation de la thèse</step>
     <step stepID="step2">rédaction de la thèse</step>
     <step stepID="step3">correction de la thèse</step>
@@ -157,13 +153,6 @@
         </action>
         <description>Le doctorant remet annuellement un rapport sur l’état d’avancement de ses travaux à son Directeur de thèse ainsi que le cas échéant au Comité de thèse.</description>
         <timeout trigger="task23" timescale="year">5</timeout>
-    </task>
-    <task taskID="task23" actor="supervisor" validator="student" step="step6">
-        <action type="submit">
-            <actionObject>validation du rapport d'avancement de la thèse</actionObject>
-        </action>
-        <description>Le Directeur de thèse (Comité de thèse) donne son avis au doctorant dans un délai d’un mois. En cas d’avis favorable, le Directeur de thèse en informe le Doyen et le Comité scientifique.</description>
-        <timeout timescale="month">1</timeout>
     </task>
     <resources>
             <resource url="https://www.unige.ch/gsem/en/programs/phd/information-systems/">Règlements, directives et plan d'études du doctorat</resource>

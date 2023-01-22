@@ -69,18 +69,17 @@ class task{
      * Summary of saveasmodule
      * @param object $course
      * @param array $steps
-     * @param task|null $from
+     * @param task|null $startingdate
      * @return void
      */
-    public function saveasmodule(object $course,array $steps,int $from,?self $previoustask) : void {
-        $this->timeout += $from - time();
+    public function saveasmodule(object $course,array $steps,int $startingdate,?self $previoustask) : void {
         $datamodule = $this->getmoduleinfo();
-        $datamodule->duedate = $this->gettimeout(); // FIX : better managment of timeout
+        $datamodule->duedate = $startingdate + $this->gettimeout();
         $datamodule->gradingduedate = $datamodule->duedate; 
         $datamodule->course = $course->id;
         $datamodule->section = $steps[$this->getstep()]->getsection()->section;
         if (! is_null($this->getprevioustaskid())){
-            $datamodule->duedate = $this->createrelativedate($previoustask);
+            $datamodule->duedate = $startingdate + $this->createrelativedate($previoustask);
         }
         $this->moduletask = create_module($datamodule);
     }
@@ -204,7 +203,7 @@ class task{
      * @return string
      */
     private function createrelativedate(self $from) : int{
-        $this->timeout = $from->gettimeout()+$this->gettimeout()-time();
+        $this->timeout = $from->gettimeout()+$this->gettimeout();
         return $this->gettimeout();
     }
 
@@ -215,18 +214,19 @@ class task{
      * @return int unix timestamp due date
      */
     private static function computeduedate(int $timeamount, string $timescale = "semester") : int{
+        $from = "1 January 1970";
         if ($timescale === "year"){
-            return strtotime("+ $timeamount year");
+            return strtotime("$from + $timeamount year");
         }
         elseif($timescale === "semester"){
             $t = $timeamount * 6;
-            return strtotime("+ $t month");
+            return strtotime("$from + $t month");
         }
         elseif($timescale === "month"){
-            return strtotime("+ $timeamount month");
+            return strtotime("$from + $timeamount month");
         }
         else{
-            return strtotime("+ $timeamount day");
+            return strtotime("$from + $timeamount day");
         }
     }
 }

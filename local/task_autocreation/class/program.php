@@ -45,7 +45,7 @@ class program{
                 array_push($resourcesasarray, $resource);
             } 
         }
-        $this->resources = $resources;
+        $this->resources = $resourcesasarray;
         $this->steps = $stepsasdict;
         $this->createadjacencylist();
     }
@@ -101,8 +101,7 @@ class program{
             $this->tasks[$taskid]->saveasmodule($this->course, $this->steps, $this->startingdate, null);
             $this->createmodulerecursively($taskid);
         }
-        var_dump($this->resources);
-
+ 
         foreach($this->resources as $resource){
             $resource->saveasmodule($this->course);
         }

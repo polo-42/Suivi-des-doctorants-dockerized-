@@ -61,11 +61,26 @@ foreach ($students as $st) {
             }
         }
     }
+    $timelineinfos = array();
+    foreach ($stdTimelineWithTasks as $std){
+        if (empty($std->all_values)){
+            $step = new stdClass();
+            $step->isCross = false;
+            $step->step_name = "Pas de tâches dans ce semestre";
+            array_push($timelineinfos, $step);
+        }
+        else{
+            array_push($timelineinfos, $std->all_values[0]);
+        }
+    }
+
+    unset($timelineinfos[10]);
+
     empty($semestersNotUpToDate)? $notUpToDate=false : $notUpToDate=true;
     $student_and_timeline = [
         'id_timeline' => "std" . strval($id_iter),
         'student_infos' => $st,
-        'timeline_infos' => $stdTimelineWithTasks,
+        'timeline_infos' => $timelineinfos,
         'isUpToDate' => $notUpToDate,
         'semestersNotUpToDate' => $semestersNotUpToDate,
     ];
