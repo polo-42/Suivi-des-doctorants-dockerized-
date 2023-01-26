@@ -1,0 +1,20 @@
+<td style="display: block; text-align: center; overflow: hidden;">
+    {{#tasks}}
+    <a href="{{{link}}}" class="bottom-cell" onclick='this.target="_blank"' style="color: #262626;">
+    <div class="bottom-card my-1">
+        {{fullname}}
+        {{{isuptodate}}}
+        {{#isuptodate}}
+            {{#iscomplete}}<img src="pix/circle-check-solid.svg" style="height: 20px;">{{/iscomplete}}
+            {{^iscomplete}}<img src="pix/circle-minus-solid.svg" style="height: 20px;">{{/iscomplete}}
+        {{/isuptodate}}
+        {{^isuptodate}}<img src="pix/circle-xmark-solid.svg" style="height: 20px;">{{/isuptodate}}
+    </div>
+    </a>
+    {{/tasks}}
+    {{^tasks}}
+    <div class="bottom-card" style="background-color: unset;!important; color: #262626;">
+        {{#str}}nodata, local_study_tracker{{/str}}
+    </div>
+    {{/tasks}}
+</td>
