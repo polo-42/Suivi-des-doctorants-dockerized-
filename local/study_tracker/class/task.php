@@ -2,15 +2,15 @@
 require_once('./class/step.php');
 require_once('./class/resource.php');
 class task{
-    private $id;
-    private $name;
-    private $description;
-    private $type;
-    private $timeout;
-    private $previoustaskid;
-    private $stepid;
-    private $moduletask;
-    private $resource;
+    private string $id;
+    private string $name;
+    private string $description;
+    private string $type;
+    private int $timeout;
+    private ?string $previoustaskid;
+    private string $stepid;
+    private object $moduletask;
+    private ?resource $resource;
 
     /**
      * Summary of __construct
@@ -30,12 +30,13 @@ class task{
         $this->timeout = $timeout;
         $this->previoustaskid = $previoustaskid;
         $this->stepid = $stepid;
+        $this->resource = null;
     }
     
 
     /**
      * Summary of fromnode : create task from a xml node
-     * @param SimpleXMLElement $node a node that represent a task
+     * @param SimpleXMLElement $node a xml node that represent a task
      * @return task
      */
     public static function fromnode(SimpleXMLElement $node) : task{
@@ -84,6 +85,11 @@ class task{
         $this->moduletask = create_module($datamodule);
     }
 
+    /**
+     * Summary of addresource
+     * @param resource $resource
+     * @return void
+     */
     public function addresource(resource $resource) : void{
         $this->resource = $resource;
     }
@@ -230,6 +236,11 @@ class task{
         }
     }
 
+    /**
+     * Summary of frommdlcourse : get modules as tasks from a moodle course
+     * @param object $course
+     * @return array
+     */
     public static function frommdlcourse(object $course) : array{
         global $DB;
 
@@ -249,6 +260,10 @@ class task{
         return $result;
     }
 
+    /**
+     * Summary of iscomplete
+     * @return bool
+     */
     public function iscomplete() : bool{
         global $DB;
         $request = "SELECT * FROM {course_modules_completion} WHERE coursemoduleid=$this->id";

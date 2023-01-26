@@ -1,9 +1,9 @@
 <?php
 class step{
 
-    private $id;
-    private $name;
-    private $sectionstep;
+    private string $id;
+    private string $name;
+    private object $sectionstep;
 
     /**
      * Summary of __construct
@@ -62,6 +62,11 @@ class step{
         return $this->sectionstep;
     }
 
+    /**
+     * Summary of frommdlcourse : get all the sections as steps
+     * @param object $course
+     * @return array
+     */
     public static function frommdlcourse(object $course) : array{
         global $DB;
 

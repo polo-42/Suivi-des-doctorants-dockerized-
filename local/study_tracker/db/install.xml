@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<XMLDB PATH="local/select_supervisor/db" VERSION="20160916" COMMENT="XMLDB file for Moodle local/select_supervisor"
+<XMLDB PATH="local/study_tracker/db" VERSION="20160916" COMMENT="XMLDB file for Moodle local/study_tracker"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd"
 >

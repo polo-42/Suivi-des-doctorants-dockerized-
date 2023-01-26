@@ -2,12 +2,20 @@
 
 class template{
 
-    private $data; 
+    private array $data; 
 
+    /**
+     * Summary of __construct
+     * @param array $data array<templatename, templatedata>
+     */
     public function __construct(array $data){
         $this->data = $data;
     }
 
+    /**
+     * Summary of render : render the templates which are previously initialized in data
+     * @return array
+     */
     public function render() : array{
         global $OUTPUT;
         $result = array();
@@ -18,12 +26,24 @@ class template{
         return $result;
     }
 
+    /**
+     * Summary of gettimelinestudent : put together horizontal timeline and vertical timeline from a program
+     * @param program $program
+     * @param bool $issemesterview
+     * @param ?int $maxtasks
+     * @return object
+     */
     public static function gettimelinestudent(program $program, bool $issemesterview, int $maxtasks = 20){
         $timelinedata = self::gettimelinehr($program,$issemesterview);
         $timelinedata->datavr = self::gettimelinevr($program, $maxtasks)->data;
         return $timelinedata;
     }
 
+    /**
+     * Summary of gettimelinelist : adds as many horizontal timelines as there are students
+     * @param array $students
+     * @return object
+     */
     public static function gettimelinelist(array $students) : object{
         $data = new stdClass();
         $data->data = array();
@@ -39,6 +59,11 @@ class template{
         return $data;
     }
 
+    /**
+     * Summary of gettimelinelists : adds as many horizontal timelines as there are students in a the faculties
+     * @param array $faculties name of the faculties
+     * @return object
+     */
     public static function gettimelinelists(array $faculties) : object{
         global $DB;
         
@@ -58,6 +83,11 @@ class template{
         return $timelinedata;
     }
 
+    /**
+     * Summary of gettimelinehrstr
+     * @param bool $issemesterview
+     * @return object
+     */
     private static function gettimelinehrstr(bool $issemesterview) : object{
         $vue = new stdClass();
         $vue->goback=get_string('goback', 'local_study_tracker');
@@ -75,6 +105,12 @@ class template{
         return $vue;
     }
 
+    /**
+     * Summary of gettimelinehr
+     * @param program $program
+     * @param bool $issemesterview
+     * @return object
+     */
     private static function gettimelinehr(program $program, bool $issemesterview = true) : object{
         $timelinedata = $issemesterview ? array_fill_keys(range(1, 10), array()) : array_fill_keys(range(1,60), array());
         $rawtimelinedata = $program->gettimelinedata();
@@ -105,6 +141,12 @@ class template{
         return $result;
     }
 
+    /**
+     * Summary of gettimelinevr
+     * @param program $program
+     * @param int $maxtasks
+     * @return object
+     */
     private static function gettimelinevr(program $program, int $maxtasks = 20): object
     {
         $timelinedata = $program->gettimelinedata();

@@ -26,9 +26,7 @@ global $DB, $USER, $CFG;
 
 require_once(__DIR__."../../../config.php");
 require_once("$CFG->dirroot/user/profile/lib.php");
-require_once('./class/program_form.php');
-require_once('./class/select_form.php');
-require_once('./class/program.php');
+require_once('./form/select_form.php');
 
 $PAGE->set_url(new moodle_url($CFG->wwwroot.'/study_tracker/addsupervisor.php'));
 $PAGE->set_context(\context_system::instance());

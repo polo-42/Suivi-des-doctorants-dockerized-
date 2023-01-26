@@ -12,15 +12,15 @@ require_once(dirname(__FILE__).'/../../../config.php');
 
 class program{
 
-    private $name;
-    private $tasks;
-    private $steps;
-    private $course;
-    private $adjacencylist;
-    private $initialtasks;
-    private $student;
-    private $supervisors;
-    private $startingdate;
+    private string $name;
+    private array $tasks;
+    private array $steps;
+    private object $course;
+    private array $adjacencylist;
+    private array $initialtasks;
+    private user $student;
+    private array $supervisors;
+    private int $startingdate;
 
     private $resources;
     /**
@@ -28,6 +28,7 @@ class program{
      * @param string $name
      * @param array $tasks
      * @param array $steps
+     * @param ?array $resources 
      */
     public function __construct(string $name, array $tasks, array $steps, array $resources = array()){
         $this->name = $name;
@@ -121,6 +122,7 @@ class program{
     /**
      * Summary of addusers : add a student and all its supervisors in the program
      * @param object $student
+     * @param int $startingdate from which the student has begin its study
      * @return void
      */
     public function addusers(object $student,int $startingdate) : void{
@@ -165,7 +167,7 @@ class program{
     }   
 
     /**
-     * Summary of enrolstudent : enrol all students in the course
+     * Summary of enrolstudent : enrol student in the course
      * @param object $course
      * @return void
      */
@@ -192,6 +194,11 @@ class program{
         }
     }
 
+    /**
+     * Summary of frommdlcourse : intialize program with informations which is in a moodle course
+     * @param object $student
+     * @return bool|program : return false if student is enrol in no courses
+     */
     public static function frommdlcourse(object $student){
         $mdlcourses = array_values(enrol_get_all_users_courses($student->id));
         if (!empty($mdlcourses)){
@@ -211,6 +218,10 @@ class program{
         else return false;
     }
 
+    /**
+     * Summary of gettimelinedata : get task copies which are usable for templates (no encapsulation)
+     * @return array : list of tasks (stdClass)
+     */
     public function gettimelinedata() : array{
         $timelinedata = array();
         foreach ($this->tasks as $task) {
@@ -232,6 +243,10 @@ class program{
         return $timelinedata;
     }
 
+    /**
+     * Summary of gettimelinestudent : get student copy which are usable for template (no encapsulation)
+     * @return object (stdClass)
+     */
     public function gettimelinestudent() : object{
         $result = new stdClass();
         $result->firstname = $this->student->getfirstname();
@@ -239,6 +254,10 @@ class program{
         return $result;
     }
 
+    /**
+     * Summary of getstartingdate
+     * @return int
+     */
     public function getstartingdate(){
         return $this->startingdate;
     }

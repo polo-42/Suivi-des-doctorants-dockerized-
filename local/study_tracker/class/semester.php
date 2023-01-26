@@ -1,6 +1,13 @@
 <?php
 class semester{
-    public static function getsemesters($from,$to) : int{
+
+    /**
+     * Summary of getsemesters : get semester amount between two dates
+     * @param int $from the starting date (unix timestamp)
+     * @param int $to the ending date (unix timestamp)
+     * @return int
+     */
+    public static function getsemesters(int $from,int $to) : int{
         $startingdate = new DateTime("@$from");
         $endingdate = new DateTime("@$to");
     
@@ -12,7 +19,13 @@ class semester{
         return $result;
     }
 
-    public static function addsemesters($from,$semesters){
+    /**
+     * Summary of addsemesters : add an amount of semesters for a date 
+     * @param int $from
+     * @param int $semesters
+     * @return DateTime|bool the new date (offset by the amount of semesters)
+     */
+    public static function addsemesters(int $from,int $semesters){
         $startingdate = new DateTime("@$from");
         $weightstart = self::getweightsemesters($startingdate);
         $weightstart = ($weightstart == 0 || $weightstart== 2) ? 1 : 0;
@@ -28,10 +41,15 @@ class semester{
         } else{
             return false;
         }
-        
     }
     
-    private static function balancesemesters($start, $end){
+    /**
+     * Summary of balancesemesters
+     * @param DateTime $start
+     * @param DateTime $end
+     * @return int
+     */
+    private static function balancesemesters(DateTime $start,DateTime $end){
         $weightstart = self::getweightsemesters($start);
         $weightend = self::getweightsemesters($end);
     
@@ -42,7 +60,12 @@ class semester{
         }
     }
     
-    private static function getweightsemesters($date){
+    /**
+     * Summary of getweightsemesters
+     * @param DateTime $date
+     * @return int
+     */
+    private static function getweightsemesters(DateTime $date){
         $currentyear = intval($date->format("Y"));
         $date = $date->format('Y-m-d');
     
