@@ -74,7 +74,7 @@ class user{
 
     /**
      * Summary of getsupervisors
-     * @return false|array
+     * @return array
      */
     public function getsupervisors(){
         global $DB;
@@ -82,6 +82,6 @@ class user{
                 FROM {local_select_supervisor}, {user} as u 
                 WHERE id_supervisor=u.id AND id_phd=$this->id";
         $result = $DB->get_records_sql($sql);
-        return (empty($result)) ? false : $result;
+        return $result;
     }
 }

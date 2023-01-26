@@ -130,7 +130,7 @@ class program{
         $this->name = "$this->name de  $this->student";
         $this->startingdate = $startingdate;
 
-
+        
         $this->supervisors = $this->student->getsupervisors();
     }
 
