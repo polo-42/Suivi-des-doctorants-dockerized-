@@ -1,0 +1,23 @@
+<h1 class="fs-1 m-3">Suivi des études</h1>
+<div class="main-card mb-3 card borderbox">
+    <div class="card-body">
+    {{#title}}
+        <h5 id="std1" class="open-drawer">Timeline
+            <form method="POST" action="" style="text-align: left; ">
+                <select name="vue" id="vue_timeline" onchange="this.form.submit()" class="btn"
+                        style="padding: 6px 12px;">
+                    <option value='semestrielle'>{{semesterviewshort}}</option>
+                    <option value="mensuelle" {{^isSemesterView}} selected  {{/isSemesterView}} >{{monthviewshort}}</option>
+                </select>
+            </form>
+        </h5>
+    {{/title}}
+        <div class="std">
+            <table class="std1">
+                {{> local_study_tracker/components/timelineelement}}
+            </table>
+        </div>
+    </div>
+<hr>
+{{> local_study_tracker/components/timelinevr}}
+</div>

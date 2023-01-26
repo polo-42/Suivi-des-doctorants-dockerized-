@@ -1,0 +1,47 @@
+<div id ="{{id}}" class="container-fluid">
+    <div class="main-card mb-3 card borderbox">
+        <div class="card-body">
+            <!--for each student-->
+            {{#data}}
+            <h5 id="{{id}}" class="open-drawer" style="cursor: pointer;">
+                <strong>{{student.lastname}}</strong> {{student.firstname}}
+                <img src="pix/caret-right-solid.svg" style="height: 15px;" id="drawer-arrow-{{id}}">
+            </h5>
+            <div class="main-card mb-3 card">
+    <div class="card-body">
+        <div class="std">
+            {{#programisuptodate}}
+            <h6 id="drawer-close-{{id}}" style="color:green;"><img src="pix/circle-check-solid.svg"
+                                            style="height: 20px">&nbsp; {{#str}}onTime, local_study_tracker{{/str}}</h6>
+            {{/programisuptodate}}
+            {{^programisuptodate}}
+            <h6 id="drawer-close-{{id}}" style="color:red;"><img src="pix/circle-xmark-solid.svg"
+                                            style="height: 20px">&nbsp; {{#str}}notOnTime, local_study_tracker{{/str}}</h6>
+            {{/programisuptodate}}
+            <table id="drawer-{{id}}" class="hide">
+                {{> local_study_tracker/components/timelineelement}}
+            </table>
+        </div>
+    </div>
+</div>
+            <script>
+                const timeline{{id}} = document.getElementById("{{id}}");
+                timeline{{id}}.addEventListener("click", function () {
+                    if (document.getElementById("drawer-{{id}}").className === "hide") {
+                        document.getElementById("drawer-{{id}}").classList.remove("hide");
+                        document.getElementById("drawer-close-{{id}}").classList.add("hide");
+                        document.getElementById("drawer-arrow-{{id}}").classList.add("rotate");
+                    } else {
+                        document.getElementById("drawer-{{id}}").classList.add("hide");
+                        document.getElementById("drawer-close-{{id}}").classList.remove("hide");
+                        document.getElementById("drawer-arrow-{{id}}").classList.remove("rotate");
+                    }
+                })
+            </script> 
+            {{/data}}
+        </div>
+    </div>
+</div>
+
+
+
