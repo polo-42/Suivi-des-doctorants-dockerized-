@@ -12,10 +12,10 @@
                         <p>{{{description}}}</p>
                         <span class="vertical-timeline-element-date">
                     {{#isuptodate}}
-                        {{#iscomplete}}<p class="text-date" style="background-color:#44EE44">Cette tâche est terminée</p>{{/iscomplete}}
-                        {{^iscomplete}}<p class="text-date" style="background-color:#FF7F00">{{displaymsg}}</p>{{/iscomplete}}
+                        {{#iscomplete}}<div class="text-date" style="background-color:#86eb86;">Cette tâche est terminée</div>{{/iscomplete}}
+                        {{^iscomplete}}<div class="text-date" style="background-color:#fcbe81;">{{displaymsg}}</div>{{/iscomplete}}
                     {{/isuptodate}}
-                    {{^isuptodate}}<p class="text-date" style="background-color:#EE2233">Vous êtes en retard</p>{{/isuptodate}}
+                    {{^isuptodate}}<div class="text-date" style="background-color:#e34b4b;">Vous êtes en retard</div>{{/isuptodate}}
                     </div>
                 </div>
             </div>
