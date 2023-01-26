@@ -50,7 +50,7 @@ class template{
         foreach ($students as $student) {
             $student->id = (isset($student->id_phd)) ? $student->id_phd : $student->userid;
             $program = program::frommdlcourse($student);
-            if (! is_null($program)){
+            if ($program){
                 $timeline = template::gettimelinehr($program);
                 $timeline->id = strval(rand(0,getrandmax()));
                 $data->data[] = $timeline;
