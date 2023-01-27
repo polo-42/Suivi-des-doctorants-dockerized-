@@ -2,7 +2,7 @@
 class resource{
     private string $name;
     private string $url;
-    private string $taskid;
+    private ?string $taskid;
 
     /**
      * Summary of __construct : student program as a set of tasks and steps
