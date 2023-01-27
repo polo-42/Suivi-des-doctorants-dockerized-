@@ -72,7 +72,11 @@ class template{
 
         foreach($faculties as $faculty){
             $request = "SELECT * FROM {user_info_data} WHERE data='$faculty'";
-            $students = $DB->get_records_sql($request);
+            $students = array_filter($DB->get_records_sql($request), function ($student){
+                global $DB;
+                $request = "SELECT * FROM {user_info_data} WHERE data='doctorant' AND userid='$student->userid'";
+                return ($DB->get_record_sql($request)) ? true : false;
+            });
 
             $timelinelist = template::gettimelinelist($students);
             $randid = rand(0, getrandmax());
