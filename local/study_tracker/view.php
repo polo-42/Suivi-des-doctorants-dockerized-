@@ -52,6 +52,7 @@ if ($_GET['usertype'] === "student" && $userprofile->type === "doctorant") {
     }
     
 } elseif ($_GET['usertype'] === "supervisor" && $userprofile->type === "superviseur") {
+    
     $request = "SELECT id_phd FROM {local_select_supervisor} WHERE id_supervisor=$USER->id";
     $students = $DB->get_records_sql($request);
 
@@ -67,7 +68,6 @@ else{
 
 // Display
 echo $OUTPUT->header();
-
 foreach($templatedata->render() as $output){
     echo $output;
 }

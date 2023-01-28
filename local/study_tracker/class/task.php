@@ -268,7 +268,12 @@ class task{
         global $DB;
         $request = "SELECT * FROM {course_modules_completion} WHERE coursemoduleid=$this->id";
         $completion = $DB->get_record_sql($request);
-        $result = ($completion->completionstate == 1) ? true : false;
+        if($completion){
+            $result = ($completion->completionstate == 1) ? true : false;
+        }
+        else{
+            $result = false;
+        }
         return $result;
     }
 }
