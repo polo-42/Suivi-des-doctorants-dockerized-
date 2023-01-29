@@ -45,6 +45,9 @@ class template{
      * @return object
      */
     public static function gettimelinelist(array $students) : object{
+        global $DB, $PAGE, $CFG;
+        require_once("$CFG->libdir/outputcomponents.php");
+        
         $data = new stdClass();
         $data->data = array();
         foreach ($students as $student) {
@@ -52,6 +55,9 @@ class template{
             $program = program::frommdlcourse($student);
             if ($program){
                 $timeline = template::gettimelinehr($program);
+                $std = $DB->get_record('user',array('id'=>$student->id));
+                $std_picture = new user_picture($std);
+                $timeline->picurl = $std_picture->get_url($PAGE);
                 $timeline->id = strval(rand(0,getrandmax()));
                 $data->data[] = $timeline;
             }
@@ -137,8 +143,10 @@ class template{
             $newdata->name = ($issemesterview) ? "Semestre $timeamount" : "Mois $timeamount";
             $newdata->iscurrentsemester = ($issemesterview && ($currentsemester == $timeamount)) ? true : false;
             $newdata->tasks = $tasks;
-            foreach($tasks as $task){
-                if (!$task->isuptodate) $result->programisuptodate = false;
+            if($tasks){
+                foreach($tasks as $task){
+                    if (!$task->isuptodate) $result->programisuptodate = false;
+                }
             }
             array_push($result->data,$newdata);
         }
