@@ -1,0 +1,27 @@
+<tr class="top">
+    {{#data}}
+        <th class="top-cell">
+            {{name}}
+            {{#iscurrentsemester}}<img src="pix/graduation-cap-solid.svg" style="height: 20px;">{{/iscurrentsemester}}
+        </th>
+    {{/data}}
+</tr>
+<tr class="arrow">
+    {{#data}}
+        <th>
+            <table class="arrow">
+                <tr>
+                    <th class="right"></th>
+                    <th class="left"></th>
+                </tr>
+            </table>
+        </th>
+    {{/data}}
+</tr>
+{{#data}}
+<tr style="display: table-cell; vertical-align: top">
+        {{> local_study_tracker/components/timelinetask}}
+</tr>
+{{/data}}
+
+    

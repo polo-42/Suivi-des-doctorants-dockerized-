@@ -1,0 +1,230 @@
+<style>
+    table {
+        width: 100%;
+        overflow-y: auto;
+    }
+
+    th {
+        text-align: center;
+    }
+
+    .top {
+        border-bottom: 6px solid #DD0860;
+        padding-bottom: 5px;
+    }
+
+    .top-cell {
+        padding-bottom: 10px;
+    }
+
+    .bottom-card {
+        background-color: #EAECEF;
+        width: min-content;
+        min-width: 150px;
+        margin: 2px auto;
+        padding: 5px 10px;
+        border-radius: 5px;
+        font-size: 0.85em;
+        border: solid 0.1em #DD0860; 
+        box-shadow: rgba(50, 50, 93, 0) 0px 10px 10px -4px inset, rgba(0, 0, 0, 0.3) 0px 6px 6px -6px inset;
+    }
+
+    .bottom-cell {
+        vertical-align: top;
+    }
+
+    .bottom-card > img {
+        width: 16px;
+    }
+
+    .container-fluid {
+        margin: auto;
+    }
+
+    .borderbox.card{
+        border: 0px solid #262626;
+        background-clip: border-box;
+        border-radius: 25px;
+        box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+    }
+
+    .main-card {
+        border-radius: 25px;
+        box-shadow: none;
+    }
+
+    .std {
+        margin: 20px 0;
+        overflow-y: auto;
+    }
+
+    .hide {
+        display: none;
+    }
+
+    .arrow {
+        height: 65px;
+        min-width: 200px;
+    }
+
+    .right {
+        border-right: 2px dashed #DD0860;
+    }
+
+    .left {
+        border-left: 2px dashed #DD0860;
+    }
+
+    .rotate {
+        rotate: 90deg;
+    }
+    .hori-timeline .events {
+    border-top: 3px solid #e9ecef;
+    }
+
+    .hori-timeline .events .event-list {
+        display: block;
+        position: relative;
+        text-align: center;
+        padding-top: 70px;
+        margin-right: 0;
+    }
+
+    .hori-timeline .events .event-list:before {
+        content: "";
+        position: absolute;
+        height: 36px;
+        border-right: 2px dashed #dee2e6;
+        top: 0;
+    }
+
+    .hori-timeline .events .event-list .event-date {
+        position: absolute;
+        top: 38px;
+        left: 0;
+        right: 0;
+        width: 135px;
+        margin: 0 auto;
+        border-radius: 4px;
+        padding: 2px 4px;
+        font-size: 16px;
+    }
+
+    @media (min-width: 1140px) {
+        .hori-timeline .events .event-list {
+            display: inline-block;
+            width: 24%;
+            padding-top: 45px;
+        }
+
+        .hori-timeline .events .event-list .event-date {
+            top: -12px;
+        }
+    }
+
+    .bg-soft-primary {
+        background-color: rgba(230, 230, 230, .3) !important;
+    }
+
+    .custom {
+        width: 140px !important;
+    }
+
+    .mt-70 {
+        margin-top: 70px;
+    }
+
+    .mb-70 {
+        margin-bottom: 70px;
+    }
+
+    .card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        word-wrap: break-word;
+        background-color: #fff;
+        margin-bottom: 20px;
+    }
+
+    .vertical-timeline {
+        width: 100%;
+        position: relative;
+        padding: 1.5rem 0 1rem;
+    }
+
+    .vertical-timeline::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 190px;
+        height: 100%;
+        width: 4px;
+        background: #e9ecef;
+        border-radius: .25rem;
+    }
+
+    .vertical-timeline-element {
+        position: relative;
+        margin: 0 0 1rem;
+    }
+
+
+    .vertical-timeline-element-content {
+        position: relative;
+        margin-left: 215px;
+        font-size: .8rem;
+    }
+
+    .vertical-timeline-element-content .timeline-title {
+        font-size: .8rem;
+        text-transform: uppercase;
+        margin: 0 0 .5rem;
+        padding: 2px 0 0;
+        color: black;
+        font-weight: bold;
+        padding-right: 30px;
+    }
+
+    .vertical-timeline-element-content .vertical-timeline-element-date {
+        display: block;
+        position: absolute;
+        left: -210px;
+        top: 0;
+        color: #fff;
+        font-size: .7619rem;
+        white-space: nowrap;
+        width: 160px;
+        max-width: 160px;
+        height: 26px;
+        text-align: center;
+        border-radius: .2em;
+        border: solid 0.1em #DD0860; 
+        box-shadow: rgba(50, 50, 93, 0) 0px 5px 5px -2px inset, rgba(0, 0, 0, 0.3) 0px 3px 3px -3px inset;
+    }
+
+    .text-date {
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        max-width: 160px;
+        overflow: hidden;
+        margin: 3px;
+        color: black;
+    }
+
+    .vertical-timeline-element-content:after {
+        content: "";
+        display: table;
+        clear: both;
+    }
+
+    .btn-primary  {
+        background-color: #d80669;
+    }
+
+    hr{
+        background-color: #DD0860;
+    }
+
+</style>

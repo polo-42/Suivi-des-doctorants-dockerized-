@@ -1,0 +1,32 @@
+<div class="container-fluid">
+    <h1 class="mx-2 mb-5 ">Avancement des doctorants</h1>
+    <label for="faculty">{{#str}}facChoice, local_study_tracker{{/str}}</label>
+    <select name="faclist" id="faclist" onchange = "changeFac()">
+        <option value="all">{{#str}}allChoices, local_study_tracker{{/str}}</option>
+        {{#data}}
+        <option value="{{id}}">{{name}}</option>
+        {{/data}}
+    </select>
+    {{#data}}
+    {{> local_study_tracker/components/timelinelist}}
+    {{/data}}
+</div>
+<script>
+    function changeFac(){
+        var faclist = document.getElementById("faclist");
+        var idfacSelected = faclist.options[faclist.selectedIndex].value;
+        if(idfacSelected == "all"){
+            {{#data}}
+            document.getElementById("{{id}}").style.display = "block";
+            {{/data}}
+        }
+        else{
+            var element = document.getElementById(idfacSelected);
+            element.style.display = "block";
+            {{#data}}
+            if(idfacSelected != "{{id}}"){
+                document.getElementById("{{id}}").style.display = "none";
+            }
+            {{/data}}
+        }}
+</script>
