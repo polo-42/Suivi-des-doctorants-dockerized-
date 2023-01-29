@@ -35,9 +35,12 @@ time.sleep(3)
 # On vérifie que le nom de l'utilisateur est sur la page
 assert "Ashley" in driver.page_source
 
-# Cliquer sur le Programme doctoral
-programme = driver.find_element(By.CLASS_NAME, value="multiline")
-programme.click()
+#On vérifie qu'on a bien qu'un programme doctoral
+programme = driver.find_elements(By.CLASS_NAME, value="multiline")
+assert len(programme) == 1
+
+# On clique sur le Programme doctoral
+programme[0].click()
 time.sleep(3)
 
 # On vérifie si on arrive bien sur la page du doctorant
