@@ -33,7 +33,6 @@ require_once("./lib/functions.php");
 $context = context_system::instance();
 $PAGE->set_context($context);
 $PAGE->set_url(new moodle_url('/local/timeline_std/index.php'));
-$PAGE->set_pagelayout('standard');
 $PAGE->set_title($SITE->fullname);
 $PAGE->set_heading(get_string('pluginname', 'local_timeline_std'));
 
@@ -122,6 +121,7 @@ if ($user_profile->type === "doctorant") {
 
         echo $OUTPUT->header();
 
+        var_dump();
         echo $OUTPUT->render_from_template('local_timeline_std/main', $params_timeline_overview);
 
         echo $OUTPUT->footer();

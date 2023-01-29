@@ -24,17 +24,187 @@
     }
 }}
 
-<h4 class="mx-2 mb-5 ">Test plugin supervisor view</h4>
-<ul class="list-group">
+{{!
+    This file is part of Moodle - http://moodle.org/
 
-    {{#task_object}}
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
 
-        <li class="list-group-item p-3" style="background-color:{{color}}">
-            Etape : {{step_name}} <br>
-            Tâche effectué le : {{submission_date}} <br>
-            A jour sur ces délais : {{isUpToDate}} <br>
-            A faire le : {{duedate}}
-        </li>
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
 
-    {{/task_object}}
-</ul>
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_student_overview
+
+
+    Example context (json):
+    {
+
+    }
+}}
+<style>
+
+    table {
+        width: 100%;
+        overflow-y: auto;
+    }
+
+    th {
+        text-align: center;
+    }
+
+    .top {
+        border-bottom: 6px solid #DD0860;
+        padding-bottom: 5px;
+    }
+
+    .top-cell {
+        padding-bottom: 10px;
+    }
+
+    .bottom-card {
+        background-color: #EAECEF;
+        width: min-content;
+        min-width: 150px;
+        margin: 2px auto;
+        padding: 5px 10px;
+        border-radius: 5px;
+        font-size: 0.7em;
+    }
+
+    .bottom-cell {
+        vertical-align: top;
+    }
+
+    .bottom-card > img {
+        width: 16px;
+    }
+
+    .container-fluid {
+        margin: auto;
+    }
+
+    .main-card {
+        border: 1px solid #262626;
+        border-radius: 25px;
+        box-shadow: none;
+    }
+
+    .std {
+        margin: 20px 0;
+        overflow-y: auto;
+    }
+
+    .hide {
+        display: none;
+    }
+
+    .arrow {
+        height: 65px;
+        min-width: 200px;
+    }
+
+    .right {
+        border-right: 2px dashed #DD0860;
+    }
+
+    .left {
+        border-left: 2px dashed #DD0860;
+    }
+
+    .rotate {
+        rotate: 90deg;
+    }
+
+</style>
+
+<div class="container-fluid">
+    <h1 class="mx-2 mb-5 ">{{#str}}title, local_supervisor_view{{/str}}</h1>
+    <div class="main-card mb-3 card">
+        <div class="card-body">
+            
+            <!--for each student-->
+            {{#students_with_timeline}}
+            {{#student_infos}}
+            <h5 id="{{id_timeline}}" class="open-drawer" style="cursor: pointer;">
+                <strong>{{lastname}}</strong> {{firstname}}
+                <img src="/local/supervisor_view/pix/caret-right-solid.svg" style="height: 15px;" id="drawer-arrow-{{id_timeline}}">
+            </h5>
+            {{/student_infos}}
+            
+            <div class="std">
+                {{^isUpToDate}}
+                <h6 id="drawer-close-{{id_timeline}}" style="color:green;"><img src="/local/supervisor_view/pix/circle-check-solid.svg"
+                                                style="height: 20px">&nbsp; {{#str}}onTime, local_supervisor_view{{/str}}</h6>
+                {{/isUpToDate}}
+                {{#isUpToDate}}
+                <h6 id="drawer-close-{{id_timeline}}" style="color:red;"><img src="/local/supervisor_view/pix/circle-xmark-solid.svg"
+                                                style="height: 20px">&nbsp; {{#str}}notOnTime, local_supervisor_view{{/str}} {{#semestersNotUpToDate}} {{nbr}}{{/semestersNotUpToDate}}</h6>
+                {{/isUpToDate}}
+                
+                <table id="drawer-{{id_timeline}}" class="hide">
+                    <tr class="top">
+                        {{#range}}
+                        <th class="top-cell">{{#str}}semester, local_supervisor_view{{/str}} {{.}}</th>
+                        {{/range}}
+                    </tr>
+                    <tr class="arrow">
+                        {{#range}}
+                        <th>
+                            <table class="arrow">
+                                <tr>
+                                    <th class="right"></th>
+                                    <th class="left"></th>
+                                </tr>
+                            </table>
+                        </th>
+                        {{/range}}
+                    </tr>
+                    <tr>
+                        {{#timeline_infos}}
+                        {{#all_values}}
+                        <th class="bottom-cell">
+                            
+                            <div class="bottom-card">
+                                {{^isCross}}
+                                <img src="/local/supervisor_view/pix/circle-check-solid.svg">&nbsp; {{#str}}onTime, local_supervisor_view{{/str}}
+                                {{/isCross}}
+                                {{#isCross}}
+                                <img src="/local/supervisor_view/pix/circle-xmark-solid.svg">&nbsp; {{step_name}}
+                                {{/isCross}}
+                            </div>
+                            
+                        </th>
+                        {{/all_values}}
+                        {{/timeline_infos}}
+                    </tr>
+                </table>
+            </div>
+            <script>
+                const {{id_timeline}} = document.getElementById("{{id_timeline}}");
+                {{id_timeline}}.addEventListener("click", function () {
+                    if (document.getElementById("drawer-{{id_timeline}}").className === "hide") {
+                        document.getElementById("drawer-{{id_timeline}}").classList.remove("hide");
+                        document.getElementById("drawer-close-{{id_timeline}}").classList.add("hide");
+                        document.getElementById("drawer-arrow-{{id_timeline}}").classList.add("rotate");
+                    } else {
+                        document.getElementById("drawer-{{id_timeline}}").classList.add("hide");
+                        document.getElementById("drawer-close-{{id_timeline}}").classList.remove("hide");
+                        document.getElementById("drawer-arrow-{{id_timeline}}").classList.remove("rotate");
+                    }
+                })
+            </script>
+            {{/students_with_timeline}}
+        </div>
+    </div>
+</div>
+
+
+

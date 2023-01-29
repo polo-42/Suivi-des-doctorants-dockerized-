@@ -17,13 +17,14 @@ class program{
     private $supervisors;
     private $startingdate;
 
+    private $resources;
     /**
      * Summary of __construct : student program as a set of tasks and steps
      * @param string $name
      * @param array $tasks
      * @param array $steps
      */
-    public function __construct(string $name, array $tasks, array $steps){
+    public function __construct(string $name, array $tasks, array $steps, array $resources){
         $this->name = $name;
         $tasksasdict = array();
         foreach($tasks as $task){
@@ -34,6 +35,16 @@ class program{
         foreach ($steps as $step) {
             $stepsasdict += [$step->getid() => $step];
         }
+        $resourcesasarray = array();
+        foreach($resources as $resource){
+            if (! is_null($resource->gettaskid())){
+                $this->tasks[$resource->gettaskid()]->addresource($resource);
+            }
+            else{
+                array_push($resourcesasarray, $resource);
+            }
+        }
+        $this->resources = $resourcesasarray;
         $this->steps = $stepsasdict;
         $this->createadjacencylist();
     }
@@ -47,6 +58,7 @@ class program{
         $name = $xml['nameDoctorate'];
         $tasksasarray = array();
         $stepsasarray = array();
+        $resourcesasarray = array();
         foreach($xml->children() as $node){
             if ($node->getName() === 'task'){
                 $task = task::fromnode($node);
@@ -56,8 +68,13 @@ class program{
                 $step = step::fromnode($node);
                 array_push($stepsasarray, $step);
             }
+            elseif ($node->getName() === 'resources'){
+                foreach($node->children() as $resource){
+                    array_push($resourcesasarray,resource::fromnode($resource));
+                }
+            }
         }
-        return new self($name, $tasksasarray, $stepsasarray);
+        return new self($name, $tasksasarray, $stepsasarray, $resourcesasarray);
     }
     
     /**
@@ -82,6 +99,11 @@ class program{
         foreach($this->initialtasks as $taskid){
             $this->tasks[$taskid]->saveasmodule($this->course, $this->steps, $this->startingdate, null);
             $this->createmodulerecursively($taskid);
+        }
+        var_dump($this->resources);
+
+        foreach($this->resources as $resource){
+            $resource->saveasmodule($this->course);
         }
 
         if (isset($this->student)){

@@ -37,6 +37,8 @@ $programform = new program_form();
 
 echo $OUTPUT->header();
 
+echo $OUTPUT->render_from_template('local_task_autocreation/explication',$USER);
+
 if ($programform->is_cancelled()) {
 
 } else if ($fromform = $programform->get_data()) {
@@ -44,25 +46,33 @@ if ($programform->is_cancelled()) {
   $content = simplexml_load_string($filecontent);
   if ($content == false){
     $params = [
-      "msg" => "<strong> ERREUR </strong> Le contenu du fichier ne correspond pas à un document XML."
+      "msg" => "ERREUR Le contenu du fichier ne correspond pas à un document XML."
     ];
     echo $OUTPUT->render_from_template('local_task_autocreation/error',$params);
   }
   else{
     $program = program::fromxml($content);
+    $startingdate = profile_user_record($USER->id)->admdate;
     if ($program == null){
       $params = [
-        "msg" => "<strong> ERREUR </strong> Le fichier XML n'a pas la bonne structure."
+        "msg" => "ERREUR Le fichier XML n'a pas la bonne structure."
+      ];
+      echo $OUTPUT->render_from_template('local_task_autocreation/error',$params);
+    }
+    elseif ($startingdate == 0){
+      $params = [
+        "msg" => "ERREUR Il vous faut définir une date d'admission (profil utilisateur)."
       ];
       echo $OUTPUT->render_from_template('local_task_autocreation/error',$params);
     }
     else{
-      $program->addusers($USER,$fromform->startingdate);
+      
+      $program->addusers($USER,$startingdate);
       $program->saveascourse();
     }
   }
 } else {
-  $programform->set_data($toform);
+  $programform->set_data(array());
   $programform->display();
 }
 
