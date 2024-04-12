@@ -1,4 +1,9 @@
-FROM php:8.1-apache
+FROM alpine:latest AS builder
 
 COPY ./moodle-latest-401.tgz .
-RUN tar -xzf moodle-latest-401.tgz --strip-components=1 -C /var/www/html/
+RUN tar -xzf moodle-latest-401.tgz
+
+
+FROM php:8.1-apache AS prod
+
+COPY --from=builder moodle/ /var/www/html
