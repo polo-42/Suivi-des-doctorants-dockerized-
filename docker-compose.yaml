@@ -1,0 +1,27 @@
+version: '3.8'
+services:
+  moodle:
+    build: ./moodle-docker
+    ports:
+      - 8080:80
+    networks:
+      - net_db
+    volumes:
+      - ./moodledata:/moodledata
+      #- ./php-config:/usr/local/etc/php
+
+  db:
+    image: mariadb:latest
+    restart: always
+    environment:
+      - MARIADB_DATABASE=moodle
+      - MARIADB_USER=moodleuser
+      - MARIADB_PASSWORD=moodlepassword
+      - MARIADB_RANDOM_ROOT_PASSWORD=yes
+    expose:
+      - 3306
+    networks:
+      - net_db
+
+networks:
+  net_db:
