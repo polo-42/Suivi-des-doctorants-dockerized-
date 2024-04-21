@@ -6,8 +6,10 @@ services:
       - 8080:80
     networks:
       - net_db
-    volumes:
-      - ./moodledata:/moodledata
+    depends_on:
+      - db
+    #volumes:
+      #- ./moodledata:/moodledata
       #- ./php-config:/usr/local/etc/php
 
   db:
@@ -18,8 +20,8 @@ services:
       - MARIADB_USER=moodleuser
       - MARIADB_PASSWORD=moodlepassword
       - MARIADB_RANDOM_ROOT_PASSWORD=yes
-    expose:
-      - 3306
+    ports:
+      - 3307:3306
     networks:
       - net_db
 
