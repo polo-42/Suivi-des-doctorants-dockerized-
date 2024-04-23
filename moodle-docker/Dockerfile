@@ -19,7 +19,7 @@ COPY ./php.ini /usr/local/etc/php/php.ini
 
 WORKDIR /var/www/html
 ADD --chown=www-data ./study-tracker-plugin ./local/study_tracker
-ADD --chown=www-data ./unige-theme ./theme/unige-theme
+ADD --chown=www-data ./unige-theme ./theme/unige
 
 EXPOSE 80
 ENTRYPOINT ["moodle-auto-installer.sh"]
