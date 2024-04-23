@@ -127,7 +127,7 @@ class template{
 
         foreach ($rawtimelinedata as $taskdata){
             $taskdata->timeamount = (! $issemesterview) ? $taskdata->remainingmonths : $taskdata->remainingsemesters;
-            array_push($timelinedata[$taskdata->timeamount],$taskdata);
+            array_push($timelinedata[$taskdata->timeamount-1],$taskdata);
         }
         ksort($timelinedata);
 
