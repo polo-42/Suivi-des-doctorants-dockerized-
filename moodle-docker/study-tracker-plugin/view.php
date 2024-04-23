@@ -47,7 +47,7 @@ if ($_GET['usertype'] === "student" && $userprofile->type === "doctorant") {
         $lastsemester = semester::addsemesters($pastsemesters,10);
 
         $issemesterview = ($_POST["vue"] =="mensuelle") ? false : true;
-
+        
         $templatedata = new template(["studentview" => template::gettimelinestudent($program, $issemesterview)]);
     }
     
