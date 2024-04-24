@@ -1,0 +1,6 @@
+[{
+    "name": "Moodle cron",
+    "schedule":"@every 1m",
+    "command":"/usr/local/bin/php /var/www/html/admin/cli/cron.php",
+    "container": "moodle"
+}]

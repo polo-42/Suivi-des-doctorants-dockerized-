@@ -2,10 +2,12 @@ version: '3.8'
 services:
   moodle:
     build: ./moodle-docker
+    container_name: moodle
     ports:
       - 8080:80
     networks:
       - net_db
+      - net_cron
     depends_on:
       - db
     #volumes:
@@ -14,6 +16,7 @@ services:
 
   db:
     image: mariadb:latest
+    container_name: db
     restart: always
     environment:
       - MARIADB_DATABASE=moodle
@@ -27,5 +30,16 @@ services:
     volumes:
       - ./moodle-docker/dump-moodle-suidoc.sql:/docker-entrypoint-initdb.d/init.sql
 
+  cron:
+    image: willfarrell/crontab
+    container_name: cron
+    restart: always
+    networks:
+      - net_cron
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./cron-docker/config.json:/opt/crontab/config.json
+
 networks:
   net_db:
+  net_cron:
