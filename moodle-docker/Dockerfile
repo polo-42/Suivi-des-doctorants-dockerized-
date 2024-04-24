@@ -12,10 +12,10 @@ RUN install-php-extensions gd intl zip mysqli
 
 RUN mkdir /moodledata && chown www-data:www-data -R /moodledata
 
+COPY ./php.ini /usr/local/etc/php/php.ini
+
 COPY moodle-auto-installer.sh /usr/local/bin/moodle-auto-installer.sh
 RUN chmod +x /usr/local/bin/moodle-auto-installer.sh
-
-COPY ./php.ini /usr/local/etc/php/php.ini
 
 WORKDIR /var/www/html
 ADD --chown=www-data ./study-tracker-plugin ./local/study_tracker
