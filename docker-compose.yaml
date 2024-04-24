@@ -8,6 +8,7 @@ services:
     networks:
       - net_db
       - net_cron
+      - net_redis
     depends_on:
       - db
     #volumes:
@@ -40,6 +41,14 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - ./cron-docker/config.json:/opt/crontab/config.json
 
+  redis:
+    image: redis:alpine
+    container_name: redis
+    restart: always
+    networks:
+      - net_redis
+
 networks:
   net_db:
   net_cron:
+  net_redis:
