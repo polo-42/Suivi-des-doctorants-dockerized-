@@ -11,9 +11,8 @@ services:
       - net_redis
     depends_on:
       - db
-    #volumes:
-      #- ./moodledata:/moodledata
-      #- ./php-config:/usr/local/etc/php
+    volumes:
+      - ./moodledata:/moodledata
 
   db:
     image: mariadb:latest
@@ -30,6 +29,7 @@ services:
       - net_db
     volumes:
       - ./moodle-docker/dump-moodle-suidoc.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./dbdata:/var/lib/mysql
 
   cron:
     image: willfarrell/crontab
